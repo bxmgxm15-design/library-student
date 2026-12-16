@@ -1,8 +1,0 @@
-{
-  "appId": "com.yahyanashab.nursinglibrary",
-  "appName": "مكتبة الطلبة",
-  "webDir": "www",
-  "android": {
-    "allowMixedContent": true
-  }
-}
