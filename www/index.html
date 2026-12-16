@@ -95,6 +95,20 @@
     <!-- ==================== 1. STUDENT COURSES VIEW ==================== -->
     <section id="view-courses" class="space-y-5">
 
+      <!-- Active Code Status Bar (Shows Remaining Time & Permissions) -->
+      <div id="student-subscription-banner" class="hidden bg-emerald-50 border border-emerald-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+        <div class="flex items-start gap-3">
+          <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
+            <i data-lucide="shield-check" class="w-5 h-5"></i>
+          </div>
+          <div class="space-y-0.5">
+            <div class="text-xs sm:text-sm font-extrabold text-emerald-900">اشتراكك مفعّل</div>
+            <div id="student-sub-permissions" class="text-xs text-emerald-800 font-semibold"></div>
+          </div>
+        </div>
+        <div id="student-sub-remaining" class="px-3.5 py-1.5 rounded-xl bg-white border border-emerald-300 text-emerald-800 text-xs font-extrabold"></div>
+      </div>
+
       <!-- Semester Selection (2 Views: First Semester & Second Semester) -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <button id="btn-sem-1" type="button" class="p-4 rounded-2xl border-2 text-right transition flex items-center justify-between bg-white border-teal-600 shadow-sm">
@@ -395,7 +409,7 @@
       appId: "1:644479134108:web:af1359e12126b617fd8059"
     };
 
-    const STORAGE_KEY = 'nursing_app_state_v3';
+    const STORAGE_KEY = 'nursing_app_state_v4';
     const CODES_STORAGE_KEY = 'nursing_activation_codes_v1';
     const UNLOCKED_KEY = 'nursing_student_unlocks_v1';
     const DEVICE_ID_KEY = 'nursing_device_id_v1';
@@ -562,6 +576,38 @@
       return `متبقي ${hours} ساعة و ${mins} دقيقة`;
     }
 
+    function getScopePermissionsText(scope) {
+      if (scope === 'all') return 'صلاحيات الكود: التطبيق كاملاً (كل السنوات والمواد والملخصات)';
+      if (scope && scope.startsWith('year:')) {
+        const y = Number(scope.split(':')[1]);
+        const yearNames = ['', 'الأولى', 'الثانية', 'الثالثة', 'الرابعة'];
+        return `صلاحيات الكود: السنة ${yearNames[y] || y} كاملة (الفصلين النظري والعملي)`;
+      }
+      if (scope && scope.startsWith('subject:')) {
+        const subId = scope.split(':')[1];
+        const sub = state.subjects.find(s => s.id === subId);
+        return `صلاحيات الكود: مادة محددة (${sub ? sub.name : 'مادة مفعّلة'})`;
+      }
+      return 'صلاحيات الكود: حسب الباقة المحددة';
+    }
+
+    function renderSubscriptionBanner() {
+      const banner = document.getElementById('student-subscription-banner');
+      if (!banner) return;
+      const activeUnlocks = state.unlocks.filter(isUnlockActive);
+      if (activeUnlocks.length === 0) {
+        banner.classList.add('hidden');
+        return;
+      }
+      banner.classList.remove('hidden');
+      const permEl = document.getElementById('student-sub-permissions');
+      const remEl = document.getElementById('student-sub-remaining');
+      const primary = activeUnlocks[0];
+      const perms = activeUnlocks.map(u => getScopePermissionsText(u.scope)).join(' • ');
+      permEl.textContent = perms;
+      remEl.textContent = formatRemainingTime(primary.expiresAt);
+    }
+
     function getMatchingUnlock(subject) {
       if (!subject) return null;
       return state.unlocks.find(u =>
@@ -614,7 +660,7 @@
         firestoreDb = window.firebase.firestore();
         setSyncBadge(true);
 
-        firestoreDb.collection('nursing_app').doc('main_state').onSnapshot((doc) => {
+        firestoreDb.collection('nursing_app').doc('v2_state').onSnapshot((doc) => {
           if (doc.exists) {
             const data = doc.data();
             if (Array.isArray(data.subjects)) state.subjects = data.subjects;
@@ -1196,6 +1242,7 @@
     }
 
     function renderCoursesView() {
+      renderSubscriptionBanner();
       renderYearsBar();
       renderSemesterAndSectionControls();
       renderStudentSubjectsList();
@@ -1267,7 +1314,7 @@
       const res = await redeemActivationCode(document.getElementById('inline-code-input').value);
       if (res.ok) {
         document.getElementById('inline-code-input').value = '';
-        showToast('تم تفعيل المادة بنجاح!');
+        showToast(`تم التفعيل! ${formatRemainingTime(res.expiresAt)} | ${getScopePermissionsText(res.scope)}`);
         renderCoursesView();
       } else {
         errEl.textContent = res.message;
@@ -1281,7 +1328,15 @@
       if (activeUnlocks.length === 0) {
         box.textContent = 'لا توجد أكواد مفعّلة حالياً على هذا الجهاز.';
       } else {
-        box.innerHTML = '<div class="space-y-1">' + activeUnlocks.map(u => `<div class="flex items-center justify-between bg-emerald-50 text-emerald-800 px-2.5 py-1 rounded-lg font-bold"><span>${u.code}</span><span class="text-[11px]">${formatRemainingTime(u.expiresAt)}</span></div>`).join('') + '</div>';
+        box.innerHTML = '<div class="space-y-2">' + activeUnlocks.map(u => `
+          <div class="bg-emerald-50 border border-emerald-200 text-emerald-900 px-3 py-2 rounded-xl space-y-1">
+            <div class="flex items-center justify-between font-extrabold text-xs">
+              <span dir="ltr">${u.code}</span>
+              <span class="px-2 py-0.5 rounded-full bg-white text-emerald-700 border border-emerald-200">${formatRemainingTime(u.expiresAt)}</span>
+            </div>
+            <div class="text-[11px] font-semibold text-emerald-800">${getScopePermissionsText(u.scope)}</div>
+          </div>
+        `).join('') + '</div>';
       }
       document.getElementById('modal-activate-msg').classList.add('hidden');
       document.getElementById('activation-modal').classList.remove('hidden');
@@ -1297,11 +1352,21 @@
       const res = await redeemActivationCode(document.getElementById('modal-code-input').value);
       msgEl.classList.remove('hidden');
       if (res.ok) {
-        msgEl.className = 'text-xs font-bold text-center text-emerald-700';
-        msgEl.textContent = 'تم التفعيل بنجاح!';
+        msgEl.className = 'text-xs font-bold text-center text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 leading-relaxed';
+        msgEl.textContent = `تم التفعيل بنجاح! ${formatRemainingTime(res.expiresAt)} — ${getScopePermissionsText(res.scope)}`;
         document.getElementById('modal-code-input').value = '';
         renderCoursesView();
-        setTimeout(() => document.getElementById('activation-modal').classList.add('hidden'), 900);
+        const box = document.getElementById('unlocked-scopes-box');
+        const activeUnlocks = state.unlocks.filter(isUnlockActive);
+        box.innerHTML = '<div class="space-y-2">' + activeUnlocks.map(u => `
+          <div class="bg-emerald-50 border border-emerald-200 text-emerald-900 px-3 py-2 rounded-xl space-y-1">
+            <div class="flex items-center justify-between font-extrabold text-xs">
+              <span dir="ltr">${u.code}</span>
+              <span class="px-2 py-0.5 rounded-full bg-white text-emerald-700 border border-emerald-200">${formatRemainingTime(u.expiresAt)}</span>
+            </div>
+            <div class="text-[11px] font-semibold text-emerald-800">${getScopePermissionsText(u.scope)}</div>
+          </div>
+        `).join('') + '</div>';
       } else {
         msgEl.className = 'text-xs font-bold text-center text-rose-600';
         msgEl.textContent = res.message;
