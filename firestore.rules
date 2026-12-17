@@ -1,0 +1,62 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // =========================================================================
+    // الوضع الموصى به بعد تفعيل Firebase Authentication (Email/Password للمشرف)
+    // استبدل YOUR_ADMIN_UID بمعرف UID لحساب المشرف من Firebase Console > Auth
+    // =========================================================================
+    function isAdmin() {
+      return request.auth != null && request.auth.uid == "YOUR_ADMIN_UID";
+    }
+
+    // حالة التطبيق العامة (الميتاداتا والإعلان وبيانات المصمم)
+    match /nursing_app/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // محتوى كل مادة منفصل
+    match /subjects_data/{subjectId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // الإشعارات المرسلة للطلبة
+    match /app_notifications/{notifId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // أكواد التفعيل: القراءة للتحقق، التحديث لتثبيت الجهاز عند التفعيل الأول، والحذف معطّل
+    match /activation_codes/{code} {
+      allow read: if true;
+      allow create: if isAdmin();
+      allow delete: if false; // الحذف معطّل نهائياً
+      allow update: if isAdmin() || (
+        resource.data.disabled != true &&
+        (resource.data.deviceId == null || resource.data.deviceId == request.resource.data.deviceId)
+      );
+    }
+
+    // بلاغات الطلبة
+    match /student_reports/{reportId} {
+      allow create: if true;
+      allow read, update, delete: if isAdmin();
+    }
+
+    // إحصائيات الاستخدام
+    match /app_analytics/{docId} {
+      allow read: if isAdmin();
+      allow create, update: if true;
+    }
+    match /app_analytics_subjects/{subjectId} {
+      allow read: if isAdmin();
+      allow create, update: if true;
+    }
+
+    // النسخ الاحتياطية السحابية
+    match /admin_backups/{backupId} {
+      allow read, write: if isAdmin();
+    }
+  }
+}
