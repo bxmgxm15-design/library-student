@@ -1,6 +1,6 @@
 {
-  "name": "طلبة كلية التمريض",
-  "short_name": "التمريض",
+  "name": "مكتبتي",
+  "short_name": "مكتبتي",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#f8fafc",
