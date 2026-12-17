@@ -1,6 +1,6 @@
 {
   "appId": "com.yahyanashab.nursingstudents",
-  "appName": "طلبة كلية التمريض",
+  "appName": "مكتبتي",
   "webDir": "www",
   "android": {
     "allowMixedContent": true
