@@ -17,7 +17,8 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
-      - name: Build Android APK
+
+      - name: Install dependencies & add Android platform
         run: |
           npm install
           npx cap add android
@@ -26,10 +27,61 @@ jobs:
             cp icon.png "$dir/ic_launcher.png"
             cp icon.png "$dir/ic_launcher_round.png"
           done
+
+      - name: Copy & Enable Firebase google-services.json (Safe FCM)
+        run: |
+          if [ -f "google-services.json" ]; then
+            cp google-services.json android/app/google-services.json
+            echo "google-services.json copied into android/app/"
+            python3 -c "import os; bg='android/build.gradle'; t=open(bg).read(); ('com.google.gms:google-services' not in t) and open(bg,'w').write(t.replace('dependencies {', \"dependencies {\\n        classpath 'com.google.gms:google-services:4.4.2'\", 1)); abg='android/app/build.gradle'; a=open(abg).read(); (\"apply plugin: 'com.google.gms.google-services'\" not in a) and open(abg,'w').write(a + \"\\napply plugin: 'com.google.gms.google-services'\\n\")"
+          else
+            echo "::warning::google-services.json not found — skipping google-services plugin."
+          fi
+
+      - name: Enable Android FLAG_SECURE (Safe) & POST_NOTIFICATIONS
+        run: |
+          python3 - << 'PY'
+          import glob, os, re
+          files = glob.glob("android/app/src/main/java/**/MainActivity.java", recursive=True)
+          if files:
+              p = files[0]
+              txt = open(p, encoding="utf-8").read()
+              m = re.search(r'(package\s+[\w.]+;)', txt)
+              pkg = m.group(1) if m else "package com.yahyanashab.nursingstudents;"
+              lines = [
+                  pkg, "",
+                  "import android.os.Bundle;",
+                  "import android.view.WindowManager;",
+                  "import com.getcapacitor.BridgeActivity;", "",
+                  "public class MainActivity extends BridgeActivity {",
+                  "    @Override",
+                  "    public void onCreate(Bundle savedInstanceState) {",
+                  "        super.onCreate(savedInstanceState);",
+                  "        try {",
+                  "            getWindow().setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE);",
+                  "        } catch (Throwable ignored) {}",
+                  "    }",
+                  "}", ""
+              ]
+              open(p, "w", encoding="utf-8").write("\n".join(lines))
+              print("Updated MainActivity.java safely at", p)
+          mp = "android/app/src/main/AndroidManifest.xml"
+          if os.path.exists(mp):
+              mtxt = open(mp, encoding="utf-8").read()
+              perm = '<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />'
+              if "POST_NOTIFICATIONS" not in mtxt:
+                  mtxt = mtxt.replace("<application", perm + "\n    <application", 1)
+                  open(mp, "w", encoding="utf-8").write(mtxt)
+                  print("POST_NOTIFICATIONS added to AndroidManifest.xml")
+          PY
+
+      - name: Sync Capacitor & Build Debug APK
+        run: |
           npx cap sync android
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
+
       - uses: actions/upload-artifact@v4
         with:
           name: talabat-tamrid-apk
