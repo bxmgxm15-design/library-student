@@ -33,12 +33,12 @@ jobs:
           if [ -f "google-services.json" ]; then
             cp google-services.json android/app/google-services.json
             echo "google-services.json copied into android/app/"
-            python3 -c "import os; bg='android/build.gradle'; t=open(bg).read(); ('com.google.gms:google-services' not in t) and open(bg,'w').write(t.replace('dependencies {', \"dependencies {\\n        classpath 'com.google.gms:google-services:4.4.2'\", 1)); abg='android/app/build.gradle'; a=open(abg).read(); (\"apply plugin: 'com.google.gms.google-services'\" not in a) and open(abg,'w').write(a + \"\\napply plugin: 'com.google.gms.google-services'\\n\")"
+            python3 -c "import os; bg='android/build.gradle'; t=open(bg).read(); ('com.google.gms:google-services' not in t) and open(bg,'w').write(t.replace('dependencies {', \"dependencies {\n        classpath 'com.google.gms:google-services:4.4.2'\", 1)); abg='android/app/build.gradle'; a=open(abg).read(); (\"apply plugin: 'com.google.gms.google-services'\" not in a) and open(abg,'w').write(a + \"\napply plugin: 'com.google.gms.google-services'\n\")"
           else
             echo "::warning::google-services.json not found — skipping google-services plugin."
           fi
 
-      - name: Enable Android FLAG_SECURE (Safe) & POST_NOTIFICATIONS
+      - name: Enable Android FLAG_SECURE, WebView Zoom Lock & POST_NOTIFICATIONS
         run: |
           python3 - << 'PY'
           import glob, os, re
@@ -52,6 +52,7 @@ jobs:
                   pkg, "",
                   "import android.os.Bundle;",
                   "import android.view.WindowManager;",
+                  "import android.webkit.WebSettings;",
                   "import com.getcapacitor.BridgeActivity;", "",
                   "public class MainActivity extends BridgeActivity {",
                   "    @Override",
@@ -60,11 +61,19 @@ jobs:
                   "        try {",
                   "            getWindow().setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE);",
                   "        } catch (Throwable ignored) {}",
+                  "        try {",
+                  "            if (this.bridge != null && this.bridge.getWebView() != null) {",
+                  "                WebSettings ws = this.bridge.getWebView().getSettings();",
+                  "                ws.setSupportZoom(false);",
+                  "                ws.setBuiltInZoomControls(false);",
+                  "                ws.setDisplayZoomControls(false);",
+                  "            }",
+                  "        } catch (Throwable ignored) {}",
                   "    }",
                   "}", ""
               ]
               open(p, "w", encoding="utf-8").write("\n".join(lines))
-              print("Updated MainActivity.java safely at", p)
+              print("Updated MainActivity.java with FLAG_SECURE & WebView zoom lock at", p)
           mp = "android/app/src/main/AndroidManifest.xml"
           if os.path.exists(mp):
               mtxt = open(mp, encoding="utf-8").read()
