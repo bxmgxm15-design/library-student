@@ -9309,7 +9309,7 @@
                 + (isMine
                   ? '<span class="px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-200 text-slate-500 text-[10px] font-extrabold cursor-default select-none" title="لا يمكنك تشجيع إنجازك الخاص">👏 التشجيعات (' + likes + ')</span>'
                   : hasLiked
-                    ? '<span class="px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-extrabold cursor-default select-none">✓ تم التشجيع (' + likes + ')</span>'
+                    ? '<button type="button" disabled class="px-2.5 py-1 rounded-lg bg-slate-200 border border-slate-300 text-slate-500 text-[10px] font-extrabold cursor-not-allowed select-none opacity-80">✓ تم التشجيع (' + likes + ')</button>'
                     : '<button type="button" data-like-post="' + esc(doc.id) + '" data-author-dev="' + esc(p.authorDeviceId || '') + '" class="px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-[10px] font-extrabold hover:bg-amber-100 transition">👏 تشجيع (' + likes + ')</button>')
                 + (!isMine && p.authorDeviceId
                   ? '<button type="button" data-req-chat-dev="' + esc(p.authorDeviceId) + '" data-req-chat-name="' + esc(p.authorName || 'طالب') + '" class="px-2.5 py-1 rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-700 text-[10px] font-extrabold">💬 طلب محادثة</button>'
@@ -9528,6 +9528,11 @@
         if (me.devId && authorDev && authorDev === me.devId) {
           return setFeedStatus('لا يمكنك تشجيع إنجازك الخاص.', true);
         }
+        if (btn.disabled) return;
+        const origClass = btn.className;
+        const origText = btn.textContent;
+        btn.disabled = true;
+        btn.className = 'px-2.5 py-1 rounded-lg bg-slate-200 border border-slate-300 text-slate-500 text-[10px] font-extrabold cursor-not-allowed select-none opacity-80';
         try {
           const ref = firestoreDb.collection('social_posts').doc(pid);
           const runLike = async (tx) => {
@@ -9546,9 +9551,21 @@
           const res = typeof firestoreDb.runTransaction === 'function'
             ? await firestoreDb.runTransaction((tx) => runLike(tx))
             : await runLike(null);
-          if (res === 'self') setFeedStatus('لا يمكنك تشجيع إنجازك الخاص.', true);
-          else if (res === 'already') setFeedStatus('لقد قمت بتشجيع هذا الإنجاز مسبقاً ✓', false);
+          if (res === 'self') {
+            btn.disabled = false;
+            btn.className = origClass;
+            setFeedStatus('لا يمكنك تشجيع إنجازك الخاص.', true);
+          } else if (res === 'already') {
+            setFeedStatus('لقد قمت بتشجيع هذا الإنجاز مسبقاً ✓', false);
+          } else if (res !== 'ok') {
+            btn.disabled = false;
+            btn.className = origClass;
+            btn.textContent = origText;
+          }
         } catch {
+          btn.disabled = false;
+          btn.className = origClass;
+          btn.textContent = origText;
           setFeedStatus('تعذر تسجيل التشجيع، تحقق من الاتصال.', true);
         }
       } else if (t.closest('[data-req-chat-dev]')) {
