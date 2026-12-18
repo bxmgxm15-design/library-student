@@ -123,12 +123,14 @@ jobs:
               )
               if "signingConfigs" not in txt:
                   txt = txt.replace("buildTypes {", signing_block + "\n    buildTypes {", 1)
-              txt = re.sub(
-                  r'(release\s*\{)',
-                  r'\1\n            signingConfig signingConfigs.release',
-                  txt,
-                  count=1
-              )
+              bt_idx = txt.find("buildTypes {")
+              if bt_idx != -1:
+                  txt = txt[:bt_idx] + re.sub(
+                      r'(release\s*\{)',
+                      r'\1\n            signingConfig signingConfigs.release',
+                      txt[bt_idx:],
+                      count=1
+                  )
               print(f"Configured fixed release keystore signing with versionCode={run_num}")
           else:
               print("::warning::KEYSTORE_BASE64 secret not set yet — building Debug APK fallback.")
