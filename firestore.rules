@@ -109,5 +109,17 @@ service cloud.firestore {
         allow read, write: if true;
       }
     }
+    match /deleted_accounts/{docId} {
+      allow read, write: if true;
+    }
+    match /social_posts/{postId} {
+      allow read, write: if true;
+    }
+    match /private_chats/{chatId} {
+      allow read, write: if true;
+      match /messages/{msgId} {
+        allow read, write: if true;
+      }
+    }
   }
 }
