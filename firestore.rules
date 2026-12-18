@@ -103,5 +103,11 @@ service cloud.firestore {
       allow read, create, update, delete: if true;
     }
 
+      match /communities/{communityId} {
+      allow read, write: if true;
+      match /messages/{msgId} {
+        allow read, write: if true;
+      }
+    }
   }
 }
