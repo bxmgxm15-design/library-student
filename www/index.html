@@ -9284,8 +9284,10 @@
             snap.forEach(doc => {
               const p = doc.data() || {};
               const dt = p.createdAt ? new Date(p.createdAt).toLocaleDateString('ar-SY') : '';
+              const likedByArr = Array.isArray(p.likedBy) ? p.likedBy : [];
               const likes = Number(p.likes || 0);
               const isMine = me.devId && p.authorDeviceId === me.devId;
+              const hasLiked = me.devId && likedByArr.includes(me.devId);
               const isComm = p.type === 'community';
               items.push(
                 '<div class="p-3 rounded-2xl bg-white border ' + (isComm ? 'border-violet-200' : 'border-slate-200') + ' shadow-sm space-y-2">'
@@ -9304,7 +9306,11 @@
                     + '</div>'
                   : '')
                 + '<div class="flex items-center justify-between gap-1.5 pt-1 border-t border-slate-100">'
-                + '<button type="button" data-like-post="' + esc(doc.id) + '" class="px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-[10px] font-extrabold">👏 تشجيع (' + likes + ')</button>'
+                + (isMine
+                  ? '<span class="px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-200 text-slate-500 text-[10px] font-extrabold cursor-default select-none" title="لا يمكنك تشجيع إنجازك الخاص">👏 التشجيعات (' + likes + ')</span>'
+                  : hasLiked
+                    ? '<span class="px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-extrabold cursor-default select-none">✓ تم التشجيع (' + likes + ')</span>'
+                    : '<button type="button" data-like-post="' + esc(doc.id) + '" data-author-dev="' + esc(p.authorDeviceId || '') + '" class="px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-[10px] font-extrabold hover:bg-amber-100 transition">👏 تشجيع (' + likes + ')</button>')
                 + (!isMine && p.authorDeviceId
                   ? '<button type="button" data-req-chat-dev="' + esc(p.authorDeviceId) + '" data-req-chat-name="' + esc(p.authorName || 'طالب') + '" class="px-2.5 py-1 rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-700 text-[10px] font-extrabold">💬 طلب محادثة</button>'
                   : '')
@@ -9514,13 +9520,37 @@
         try { await navigator.clipboard.writeText(cid); } catch {}
         setFeedStatus(`تم نسخ معرّف المجتمع ${cid} ✓`, false);
       } else if (t.closest('[data-like-post]')) {
-        if (!firestoreDb) return;
-        const pid = t.closest('[data-like-post]').getAttribute('data-like-post');
+        if (!firestoreDb) return setFeedStatus('لا يوجد اتصال بـ Firestore حالياً.', true);
+        const btn = t.closest('[data-like-post]');
+        const pid = btn.getAttribute('data-like-post');
+        const authorDev = btn.getAttribute('data-author-dev') || '';
+        const me = getMe();
+        if (me.devId && authorDev && authorDev === me.devId) {
+          return setFeedStatus('لا يمكنك تشجيع إنجازك الخاص.', true);
+        }
         try {
-          await firestoreDb.collection('social_posts').doc(pid).update({
-            likes: firebase.firestore.FieldValue.increment(1)
-          });
-        } catch {}
+          const ref = firestoreDb.collection('social_posts').doc(pid);
+          const runLike = async (tx) => {
+            const snap = tx ? await tx.get(ref) : await ref.get();
+            if (!snap.exists) return 'missing';
+            const d = snap.data() || {};
+            if (me.devId && d.authorDeviceId === me.devId) return 'self';
+            const likedBy = Array.isArray(d.likedBy) ? [...d.likedBy] : [];
+            if (me.devId && likedBy.includes(me.devId)) return 'already';
+            if (me.devId) likedBy.push(me.devId);
+            const payload = { likes: Number(d.likes || 0) + 1, likedBy };
+            if (tx) tx.update(ref, payload);
+            else await ref.update(payload);
+            return 'ok';
+          };
+          const res = typeof firestoreDb.runTransaction === 'function'
+            ? await firestoreDb.runTransaction((tx) => runLike(tx))
+            : await runLike(null);
+          if (res === 'self') setFeedStatus('لا يمكنك تشجيع إنجازك الخاص.', true);
+          else if (res === 'already') setFeedStatus('لقد قمت بتشجيع هذا الإنجاز مسبقاً ✓', false);
+        } catch {
+          setFeedStatus('تعذر تسجيل التشجيع، تحقق من الاتصال.', true);
+        }
       } else if (t.closest('[data-req-chat-dev]')) {
         if (!firestoreDb) return setFeedStatus('لا يوجد اتصال بـ Firestore.', true);
         const btn = t.closest('[data-req-chat-dev]');
