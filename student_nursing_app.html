@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>مكتبتي</title>
   <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin />
   <link rel="preconnect" href="https://unpkg.com" crossorigin />
@@ -610,6 +610,68 @@
   </style>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#0d9488" />
+
+  <style id="v14-mobile-full">
+    @media (max-width: 640px) {
+      .fixed.inset-0:not(.hidden) {
+        padding: 0 !important;
+        align-items: stretch !important;
+        justify-content: stretch !important;
+      }
+      .fixed.inset-0:not(.hidden) > div {
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 100dvh !important;
+        max-height: 100dvh !important;
+        border-radius: 0 !important;
+        margin: 0 !important;
+      }
+    }
+  </style>
+
+
+  <style id="v16-true-fullscreen">
+    html, body {
+      width: 100% !important;
+      min-height: 100dvh !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow-x: hidden !important;
+    }
+    header {
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+    @media (max-width: 768px) {
+      main, main > div {
+        max-width: 100% !important;
+        width: 100% !important;
+      }
+      main {
+        padding-left: 6px !important;
+        padding-right: 6px !important;
+        padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)) !important;
+      }
+      .max-w-7xl, .max-w-6xl, .max-w-5xl, .max-w-4xl, .max-w-3xl, .max-w-2xl {
+        max-width: 100% !important;
+      }
+      .fixed.inset-0:not(.hidden) {
+        padding: 0 !important;
+        align-items: stretch !important;
+        justify-content: stretch !important;
+      }
+      .fixed.inset-0:not(.hidden) > div {
+        width: 100vw !important;
+        max-width: 100vw !important;
+        height: 100dvh !important;
+        max-height: 100dvh !important;
+        border-radius: 0 !important;
+        margin: 0 !important;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+    }
+  </style>
+
 </head>
 <body class="min-h-screen flex flex-col">
   <div id="instant-boot-splash" style="position:fixed;inset:0;z-index:99999;background:#f8fafc;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-family:Cairo,Tahoma,sans-serif;transition:opacity .25s ease;">
@@ -635,13 +697,13 @@
 
   <!-- Student App Header -->
   <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2">
       <!-- Brand -->
-      <div class="flex items-center gap-2.5 min-w-0 flex-1 sm:flex-initial">
+      <div class="flex items-center gap-2.5 shrink-0">
         <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCADAAMADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD7+60YoHSigAooooAMCiiigAooyKKACijIoyPWgA4ooz70ZFABRRkUZFABRxRmjIoAKOKMj1oyKACiiigAooooAKQ9KWkNAAKWgUUAFNZgKHYKOTUH3x5j52dgP4qAH+Yz/cGR69qTno0o+iinhC33uB/dFPAAGAMUAQ7f+mj/AJUY/wCmkn/fNT4pDgUAQYx/y0k/75pMH+/J/wB81MTzSdaQEPP96T/vmjLf3pP++amphOTTAjy396T/AL5o3P6yf980/PvR+JoAj3Sesn/fNG6T/pp/3zTiST1pM+9ADd0mf+Wn/fNG+T/b/wC+aMk96Qtjuc0AL9oYHBb8CMVKlwOjcVX3Njk5Hoeabj+58p/unof8KANEMCKWs+KYqeeADgg9RV5HDDigB1IaWkNAAKD0paZIdqE0AV5D5s4hzx1Y+1SxjefMxx0UegqnExYXD9yRGP8AP41oqAqhR0HFAC0UUhOKAAnAppPNGe9JSASj60tMJzQAE5pKKKYCduaaTk0pOaSgBDSHmlpCcUAIxwKjpSaQ0AFJnA5pScDNM6nNADZGP+t7rw3uv/1qs20uHMZPuPpUIxkA8g8H6VXhkKNFk8glD+FAG2ORQelJGdyA0vagBRUNwcRmphUFz/qjQBQtD+6b/r5A/lWtWNZ/6o/9fI/pWwTgUABOBTD196Mk80ZoAQ0UU0nJ4pABOayvEmu2/hnwnqHiC7hllt7GE3EyxctsX7xA74GTj2rVwfQ/lXA/FfwV/wAJh4D1JF1fXbaSGzleO00+42R3LhSypJHg7wSAMe9KTaTsYYmc40pSpq8raG/pHjTwt4g1P7Boet2uo3H2dbtltW8wRxt91nI4UnsDz144Ncp8XPiRP4B8K3T/ANg6tJ9qt3htdTtgjQQTspCiT5tyYJBHGDjg1kfBT4YeJfhpYSJf6np11b6nDHcXdsICk1rcBcbVkBIkQAlSDjkZHU57zxb4O0jxrY2en68JZtPguRdSWattS5ZQQqyEclATnaMZIGeOKj35Q7M41LFV8I21yVH+H5/5nMfCP4j3Pj/wlaSv4e1WFre3SK61O4CLBNOqgOI/m3Pkgk8YHc5rqdY8aeFvD+qjTtc1u2064a3a6RbolBJGv3ihPDEd1HPTjkU3wn4Q0nwXp93pmgiWHTprlrmKzZtyWzMBuWMnkISM7T0JOOOB5/8AG34Z+JfiNYKdP1PT7aDS4ZLiztPs5ea6uCvKtISBGpA2gAHnk9sDc4w01YSliqGETS56i/H8v8z0rw5r1t4l8Jaf4gsopYre/hFxCsow2xidpI7ZGD+NaXWuH+F3gz/hD/AmnW/9sa5dGS0iZ7XUJw0duxUMyxptGwAkjFdxz/dP5VcbtK524eU5UoyqK0rajaQ4HNKeKYTmqNgzk5NJRSE0ABOKps2JD/18N/WrRNUnP70/9fDf1oA6C3OYgalPSobb/Uipu1ACjpUFz/qjU4qC5/1RoAzbPiM/9fI/pWtWRZ/cP/XyP6VrUABpKO1Qz3EUFu888ixRRqWd2OAoHc0m0ldha4l1cwWtpJc3MyQwRqWd3OAorxDxl8TdQur97bS5pba2XhURijMP7zkc8/3R0pvxB8eS6zcfYNPZltEbMcZ4Mh/vsP5D8a82kDCQ+YxZzyxPrX5/nWeSxUvY4eVoLqvtf8D8z6DA4BU1z1Fr+X/BOjsvGOvvfRRHULobmAytw+R79a+idCupr3wxp93cPvllt0d29SRya+VIZDDcxzAZKMGr6L+HmuW+p+EobMSL59qu3bnlo8/Kw/PB+lVwxieXFSpzl8S016r9bE5pS/dqUVszodX1W00TR5dSviwhixkKMkk8ACvMNR+KGsXV9jRoraK29TtkYf7xP9BXrE9vBdQ+VcwxzR5DbJFDDIOQcH3rxf4hvFcfE1vs8UcaWdskLsigb3bLEHHXAYV6/EtXE0KPtadXljorLdvXqceWwpznyyjd/wBdDsvCHje61jUxpepQxea6Fo5ohtyQMkEfTuK7avEPCdx9n8b6ZITgGcIfowK/1r24njFacMY+ri8K/bSvKLt8rInMaEaVRcismjP165ms/DGoXVu+yaK3d0b0OODXz3d+LtdS+liGoXR2sRlp3yffrXsvxC1uDTPCs1oZAJ7pdu3PKx5yzH8sD6188TSma4eYjBdi2K8XifE82KjThL4Vrr1b/Ox3ZXS/duUluz0nwh8Sr63vUtdTllubY8MrsXZR/eQnnj+6eteyQTw3VrHcW8qyxSKGR1OQwPevlOIN5g2Ntccg+9eieBPHMmky/YdQLNasfnTqYz/fUfzH41OS55LDS9jiHeD6v7P/AAPyHjcAqi56a1/M9rJpppkc0U8CTQSLJG6hldTkMD3FOzX36aaujwA+tU3/ANaR/wBPDf1q0Tk1Ub/Wn/r4b+tMDoLX/Uipj0qG1/1QqY9KAFqC5/1RqeoLn/VGgDLtPu/9vI/pWt2zWRa/+3I/pWoT+VIBJZUjiaWV1SNAWZmOAoHUk+leLeOfG9zruoxaJokUksMsgSGFB81y+eGI/u+g/E+17x54n1rWLg6Nomj6pNahsZS1kH2hh6nHCjsO/WuYW3Pg/S531B1/4SC7jxOwIJsYiP8AVqR/y0YdcdBx3r4nO8zliL0YXVJfE/5n/Kv6132R7WCwqhactZPZdvN/1+Jhazp1pod2wS++3XO0LLIMbPN/jCHuo4Ge+D2xWRLEY4Az8zSc4rrbCM6NoT65fqFvtQiZLONhn7PbHhpcf3n5VfbJ7isqfSmg0u0169lCC6DyQ223lYV4Vyfc7sD2zXytSk03K1tLtdk9l/X/AA3qwn0/pmC6FGwetaOj67f6NdpPaTSIUOVKNgr64P8ATpUM1rPBG9xdwvC0ihkWQYyrDIP0IIqq0e2ND3fkVGqfZovRrU9Rs/i9q0ipbtDayStwGeEg/jtOKwbu6mv9QnvbggzTuZHIGBk+1cvpa7NXQP2DfyreaX04pY3G4jEJQqzcku5FOhTptuCtcnhme2uoriFtskbh1OM4IORW9e/FzVUV4RFbRyjhmjhJOfbccVyrSVhagN+psF7gfyowWLr4dSjSm4p72FUoU6jTmr2J9X1u+1i7ee6mkcucsXbJb6n+nSs6NC7bR1pyxbo3I6r1q1DbTzxrcWkLzMil3VBnCqMk/QDNPVvzZpZJEUcRkhLoMSx84rX0fTrTWrkB737FclSsTnGzzf4Q57KeRntkdqIdLaXTLnW7SUOLbY81vt5MTcFwfY7QR2zmtW+jOr6MuuWSqbyxiVLyNRjz7ccLLj1XhW9sH1rWlTbala+l0u6W6/r/AIfOc+i9PTsbfgvxlcaLfSaNrMckUUblJYnHzW755IH931H4j39cWRJY1kjdXRgGVlOQQe4rw57c+LdPhewcDXrWPETEgfbYgPuEn/loo6Z6jjtXQ+CvEWraVMuk6zpeoxWxOBvtn/cN7HH3fUdutfU5JmksPy0Z3dJ/C/5X/K/T8PRo8vG4VVLzjpJbrv5r+vxPUapsf37D/p4b+tWS2enSqp4uG/6+G/rX2p4p0Vr/AKkVMelQ2v8AqRUxpgLUFz/qjU9QXP8AqjQBk2p6f9fI/pWrmsq27f8AXyP6VqGkBj+J9Xv9K0Vm0ywu769lykSQRNIFP95sdh+prxtPCWsXd5JrvjCznstJt286aO4YCa8fPCAZz8x4J7DNe9mvKfHcninxDq4sNG0G/ms7diqOY9kbv0LktgEdh+J718zn+FTtXd5yWkYpaX7v9fuPSwFVq8FZJ7s40iXxl4xeG+l8q1RTc38kfCwwJ/AvpxhQPUinSMvirxzHaXK+Rp6Dz7hV6QWsQ4Qf8BAUe5FW9TsP+EN8NHR5Zkk1K6IutSeM5Cgf6uEHv1LH1JFU7NP7L8AvfTnbe62/mH1S1jPA/wCBP+iivkHH2cnGpry+9Pzl0X42fm32PXTUlePXRenf+uwtrOuteP5NRvolNraI+oTREfKAgxHHj0zsXFZ1hZwXY1m/u4lkS0t1SMdAJ5HAUjHoA5x7VcssWPw7mvZ/luNXuSRnqLeH+hc/+O0wB7D4a2qyIRcarePdKoHzOiDZHgdTlmcilytL3tWouT9ZaL80/mx37d0vkt/1MZbG6i09NfC5tDeNa5HZgobn2IJ/KrLS+9dHrB/4R34S2fhS6gA1K8k+23MbdbdS2Vz6McAe3NcWsxKAE8jg1hjsNGlKMYvWyv5PsaUajmm3tfT0LbTe9Q/2fcvpja8y4tftYtcnu20tx7YH61WeX5SAeTXbaQx8Q/Ca78LW0AOpWMn2y3jXrOu7LY9WAJHvxVYHDRqylFvWzt5vsFao4JNbXV/QxL60htG0e/s4ljS6tyHHUedG5DE59flOPetG6mTRvHqX9lEotbtU1CGMDClXH7yPHpneuKrNvvvhzcCJWa40u8S6ZcfMiONj5HbDKuakvSLzwBBexDdPpVzz7wTf0Dj/AMerWzavHRtKS9Y6P9X8jO/fu0/R7foPTZ4Y8aSWkA8+xYedArdJ7WUcof8AgJI+opF83wj4tEFpKJbZlFxZyPys8Dj7reuRlSPUGi8Ual4Fjv4Tuu9GcH3a2kP/ALK/6NVrT7EeL/Dq6XFKiajaZudPeQ4DKf8AWRE9ufmHoc01H2klGlo5e9Dyl1X4WXml3FdJXl00fp3/AK7hJ4Y1a0u01nwpaz3mlzt50KwMDLatnlCOuVPGe4xXq3h/Vr3U9HR9Qs7mzu0+WVJYzGGP95c9j+lcV4KfxJompmw1bRb2G1nOGfy96I/QOCuRg9D+B7V6R0r7DIMKop143g3pKLWl+6/T7jyMfVbag7O2zDOKrE/6Q3/Xw39asE4qt/y8N/13b+tfSnmnSWv+pFTHpUNr/qRUx6UwFqC5/wBUanqC5/1RoAx7b7w/6+R/StUmsmD74/6+V/pWpQAZzUF7cPbafNcR28ty8aFlhiGWc9gKnphOeKUk2mkNbnjLfD7xd4k143OtiOwtZpfNnd5Q0r5PIVVzjjgZPFdPqnw0j1rW/tF5qzQWCKkUVnax4KxIMKu9jx+A6mu+pruEiZ8Z2qT+QrxaWQYOnBxknLW7u9352t3OyWPrSd07dNDAuvBPhi9ktDdaaJY7SJYYIGkbykVeR8oOD175zV3VZrDSNIm1eS0gzZQEoQihlA6Kp/hGcDiuUHxHvHktI4/B+pO94C1uqyAmUDuoxnHv0qm13dePvEzaFqSSaPYWYWS40+R8T3LdQP8Ad75Hbp6iHj8LyuOEj78tF7rWttLtpLRa97bFKhVveq/dXnfT7zze6l1TxP4jkFtE9/qVyxcrHyAPc9AoHHPAArCuofst5JbieObY20yRnKk98HuPfvXq/jO80vw1pbeEvCljHb3d4Qs/kAlyG6Jk5JLZ6Z4H1rypreSO6+yToVlUnzFPUEcY/Svh8dho4abpuXNP7T6X7eb7nuYeq6keZKy6Ibawfar2OAzxwF22iSU4UHtuPYe/aty0m1Lwz4jjE8T2Oo2zBgkgwG/HoVI444OaxktpJbr7JCheViNijqxPGP1r1PwheaX4m0xfCvimxS4u7MlYDPkPheCmRggrjpnkfSngMNHEyUFLln9l9L9vJ9hYiq6a5mrrqjv9MlsNV0qHVo7SHN5AC5KKSynqrHuM561Qt/Bnhq0e6+zaaI47qJoZoBI3lspOT8pPHI4xjFc0t3c+BPEi6DpySavZXYMlvYxvme3brt/3e+T26+pt/wDCwrpXu0fwlqKPaANcIzgGIHuwxnHv0r7dY/C8qji4+/HR+63rbWzSa1WvpueH7Cre9J+6/O2n3iaZ8OYdI1czW2qPPYSK8Utncx5LRuMMu8H8sjqK5lfAnirw9rYn0cR31tFJ5kDrIEkX2ZWxn0ODzXrYk8yNXHAIB/OjgVpVyDB1IqMU42d1Z7PyvfsKOPrRbbd+mpDbTNNZxTNBJAzqC0UgwyHuDUhNITTa9lKysziYtVx/x8t/18N/Wp+BzVcf8fTf9d2/rQB0tr/qRU56VDa/6kVMaYC9qguv9UanqC5/1RoAxYPvr/18r/StU8VlQn5x/wBfK/0rSJzQAE5+lNozQTQAlNPIx1FKTmmk0AUl0qyj199Yji23TwfZ2YdGUEEfjxj6Vi+Kr/TfDyf8JC1vHJqhiNrbbvTOSfoM8n8O9dNnFZOp+HND1m5WfVdOiu3Vdi+YzYA64wDiuLFUJyoyjh0lJ63fR99t/wBTalNKadS9v60PGNEee8v9S8YXMjSCxz5Mj/8ALW7k4U/8ByW9sCqlmqnwZqN033rjUIrdGPcRozH9WWvTvF3hTU9SsrHSfDlvYWWnw7mILeWqseM7QOcDP4msDxV4S/sD4f6bbWZa4S2meS6mxjc7gDfjsOMe3FfE4rKq9CNR8rcYRevdytdr0X5Ht0sVTqOOure3ZLb+vM5C8VR4O0y6UYaC/mt2Ydg6K4/VWq5rbzWd/p3i61cxi+A86RP+WV0nDH/gWA3vk10fhbwkdf8Ah7qNveFrdbmdJLWXGdrICN+O45x781u+E/Cuo6bY32l+IoLC8sZtrKA3mKzDjO0jjIx+Ip4XKq9eMHZqM4rXs47N+q/MVXFwg5a6p7d09/x/I0vC97puvJ/wkIt4o9TEQtrnb9QR+BxwfTjtWnJplnLr66w8e65SA26segUkk/Xrj6VDp3h/RdIuHm0vT47RnXa3ls2CM5xgnFafavtcLQnGlGOISclrddX39f1PFq1E5t072/rQb0GBwKQk9qCe1JXaYiUn1pSQKYTSACcmol/4+m/67t/WpKiQ/wClt/18N/WgDprX/UipzUNr/qRUx6UwFqG4GYzUopsgyhoA5tmKfaFH3kZZQPp/+qtbIYBlOVPIPsayb4/ZL9Z2B2H5X/3T/nNT2E4Qmxkb5kG6I/309vp/KgC92pDz9KCaaTQAGkPAozimFiaAAnJpKKTNACk0x0WSNkkVXRgVZWGQR6EUtGQBSAaqJHEqIqoigKqqMAD0AppOaC2aQmjYAppPYUhbJwKM0wCkPFBOBTSc0gEJyaTpS0hPFACrjcCxwo5J9hyaq2bNI8Jbq7NKfxP/ANekvZMj7Ehw8gzKf7idefc/yqfSl8+6MwB2fdT6CmB01sMRCpTTYxtQCnHpQACgjIoFLQBl6jaiaIjGa5lmMDC2uXaNUOYZx1jP+Fdu6bgaxtQ01ZlPy0AU4dWEZEWogRsek6jMb+5x0/lWkpV498ZDqejIdwP4iuYktbyyysDZj/55uMr/APW/CqvmKjljZSwv3a3kK0AdecnsaTB9K5M3rdPN1P8A7+//AF6T7Y3/AD21P/v7/wDXoA6s/Q0nPoa5T7a3/PXU/wDv7/8AXpPtb/8APXU/+/v/ANegDqzx2NMJYnoa5f7ZIf8Altqf/f3/AOvSfa5P+e2p/wDf3/69AHUYOOhppyT0OPpXM/a5D/y21L/v7/8AXpPtcn/PbUv+/v8A9egDpsH0NJz6H8q5r7VIf+W2pf8Af3/69IbqXH+u1L/v7/8AXoA6Q59D+VJg+h/Kub+1S/8APbUv+/v/ANej7TKf+W2pH/tqf8aAOkYFULvhFHVnO0fmaoSairMY7ACZ+87DEae4z94/pWTsEjhvsskr9mnkLVdh0+6uiFmOE/uIML/9ekAkCG4cwwMzhjmWZush/wAK6zTrQQxLxUFhpqwqPlxWzGgVaAHAYFBpaD0pgFFFFABTWQMKdRQBTms0k6rVKTSY2P3RWzSYHpQBgnR48fdFJ/Y6f3RW/tFG0UAYP9jp/dFJ/Y8ZP3RW/tFG0elAGB/Y8f8AdFH9jp/dFb20Uu0UAYP9jx/3RSf2PH12it/avpRtFAGB/Y8f92j+xo/7orf2ijaPSgDA/sdP7opRo8f90VvbRRtFAGPHpManO0VditI06LVvA9KWgBqoFHSnUUUAFIaWkoA//9k=" alt="شعار الصقر السوري" class="w-10 h-10 rounded-xl object-cover shrink-0 shadow-sm border border-slate-200" />
         <div class="min-w-0">
           <div class="flex items-center gap-2">
-            <h1 class="text-sm sm:text-base font-extrabold text-slate-900 truncate">مكتبتي</h1>
+            <h1 class="text-base sm:text-lg font-extrabold text-slate-900 whitespace-nowrap shrink-0">مكتبتي</h1>
             <span id="sync-status-pill" class="hidden md:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600">
               <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
               <span>وضع محلي</span>
@@ -649,14 +711,18 @@
           </div>
           <p class="text-[11px] text-slate-500 hidden sm:block truncate">بوابتك الذكية للدراسة والمراجعة</p>
         </div>
-        <button id="btn-nav-notifs" type="button" title="الإشعارات" aria-label="الإشعارات" class="relative p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200/80 transition shrink-0 flex items-center justify-center mr-1">
+
+      </div>
+
+      <!-- Right Controls: Tasks + Bell + Three-Dots Menu -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="btn-nav-tasks" type="button" title="المهام" aria-label="المهام" class="px-2.5 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 transition shrink-0 flex items-center gap-1 text-xs font-extrabold whitespace-nowrap">
+          <span>✅</span><span class="hidden sm:inline">المهام</span>
+        </button>
+        <button id="btn-nav-notifs" type="button" title="الإشعارات" aria-label="الإشعارات" class="relative p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200/80 transition shrink-0 flex items-center justify-center">
           <i data-lucide="bell" class="w-4 h-4"></i>
           <span id="notif-unread-dot" class="hidden absolute -top-0.5 -left-0.5 w-2.5 h-2.5 rounded-full bg-rose-500 ring-2 ring-white"></span>
         </button>
-      </div>
-
-      <!-- Right Controls: Activation Button + Courses/Designer Nav -->
-      <div class="flex items-center gap-1.5 shrink-0">
 
         <!-- Three-Dots Vertical Navigation Menu -->
         <div class="relative shrink-0" id="nav-menu-wrapper">
@@ -687,6 +753,10 @@
               <i data-lucide="users" class="w-4 h-4 shrink-0 text-sky-600"></i>
               <span>تبديل الحساب</span>
             </button>
+                        <button id="btn-toggle-bookmarks" type="button" class="w-full px-3 py-2.5 rounded-xl text-sm font-bold transition flex items-center justify-start gap-2.5 text-amber-800 hover:bg-amber-50">
+              <i data-lucide="bookmark" class="w-4 h-4 shrink-0 text-amber-600"></i>
+              <span>المحفوظات (<span id="bookmarks-count-badge">0</span>)</span>
+            </button>
             <button id="btn-nav-logout" type="button" class="w-full px-3 py-2.5 rounded-xl text-sm font-bold transition flex items-center justify-start gap-2.5 text-rose-700 bg-rose-50/70 hover:bg-rose-100 border border-rose-200/70">
               <i data-lucide="log-out" class="w-4 h-4 shrink-0 text-rose-600"></i>
               <span>تسجيل الخروج / الدخول</span>
@@ -703,10 +773,7 @@
               <i data-lucide="flask-conical" class="w-4 h-4 shrink-0 text-amber-600"></i>
               <span>القيم المخبرية</span>
             </button>
-            <button id="btn-nav-dosage" type="button" class="w-full px-3 py-2.5 rounded-xl text-sm font-bold transition flex items-center justify-start gap-2.5 text-slate-700 hover:bg-slate-100">
-              <i data-lucide="calculator" class="w-4 h-4 shrink-0 text-cyan-600"></i>
-              <span>حاسبة الجرعات والسيروم</span>
-            </button>
+
             <button id="btn-nav-cram" type="button" class="w-full px-3 py-2.5 rounded-xl text-sm font-bold transition flex items-center justify-start gap-2.5 text-slate-700 hover:bg-slate-100">
               <i data-lucide="zap" class="w-4 h-4 shrink-0 text-orange-500"></i>
               <span>مراجعة آخر 24 ساعة</span>
@@ -751,6 +818,12 @@
               <i data-lucide="sparkles" class="w-4 h-4 shrink-0 text-indigo-600"></i>
               <span>إنجازات الأصدقاء والدردشة</span>
             </button>
+            <button id="btn-nav-cases" type="button" class="w-full px-3 py-2.5 rounded-xl text-sm font-bold transition flex items-center justify-start gap-2.5 text-rose-800 hover:bg-rose-50">
+              <span>🩺</span><span>الحالات السريرية السريعة</span>
+            </button>
+            <button id="btn-nav-changelog" type="button" class="w-full px-3 py-2.5 rounded-xl text-sm font-bold transition flex items-center justify-start gap-2.5 text-sky-800 hover:bg-sky-50">
+              <span>📋</span><span>ما الجديد (سجل التحديثات)</span>
+            </button>
             <button id="btn-nav-darkmode" type="button" class="w-full px-3 py-2.5 rounded-xl text-sm font-bold transition flex items-center justify-start gap-2.5 text-slate-700 hover:bg-slate-100">
               <i data-lucide="moon" class="w-4 h-4 shrink-0"></i>
               <span id="darkmode-label">الوضع الليلي</span>
@@ -765,6 +838,14 @@
             </button>
           </nav>
         </div>
+      </div>
+    </div>
+
+    <!-- Slim Global Search Row -->
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 pb-2.5 pt-0.5">
+      <div class="relative flex items-center">
+        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute right-3 pointer-events-none"></i>
+        <input id="global-search-input" type="text" placeholder="بحث شامل في كل مواد السنة المفعّلة..." class="w-full pr-9 pl-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm font-bold focus:ring-2 focus:ring-teal-500 focus:bg-white focus:outline-none" />
       </div>
     </div>
 
@@ -806,14 +887,7 @@
 
       <!-- Global Year Search + Bookmarks Toggle -->
       <div class="bg-white rounded-2xl border border-slate-200 p-2.5 flex flex-wrap items-center gap-2 shadow-sm">
-        <div class="flex-1 min-w-[200px] relative flex items-center">
-          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute right-3"></i>
-          <input id="global-search-input" type="text" placeholder="بحث شامل في كل مواد السنة المفعّلة..." class="w-full pr-9 pl-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm focus:ring-2 focus:ring-teal-500 focus:outline-none" />
-        </div>
-        <button id="btn-toggle-bookmarks" type="button" class="px-3.5 py-2 rounded-xl bg-amber-50 border border-amber-200 hover:bg-amber-100 text-amber-800 text-xs font-extrabold flex items-center gap-1.5 shrink-0">
-          <i data-lucide="bookmark" class="w-3.5 h-3.5"></i>
-          <span>المحفوظات (<span id="bookmarks-count-badge">0</span>)</span>
-        </button>
+<div class="text-[11px] text-slate-400 font-bold">استخدم البحث في الأعلى بجانب الجرس أو «المحفوظات» من قائمة ⋮</div>
       </div>
       <div id="global-search-results" class="hidden bg-white rounded-2xl border border-teal-200 p-4 shadow-sm space-y-2 max-h-72 overflow-y-auto scrollbar-thin"></div>
       <div id="bookmarks-panel" class="hidden bg-white rounded-2xl border border-amber-200 p-4 shadow-sm space-y-2.5 max-h-80 overflow-y-auto scrollbar-thin"></div>
@@ -1215,20 +1289,9 @@
         </div>
         <div class="mt-3 pt-3 border-t border-slate-100">
           <div class="flex justify-center">
-            <button id="btn-toggle-custom-fc" type="button" class="text-[11px] font-extrabold text-teal-700 hover:underline flex items-center gap-1">
-              <i data-lucide="image-plus" class="w-3.5 h-3.5"></i>
-              <span>إضافة بطاقة تعليمية جديدة (مع رابط صورة اختياري)</span>
-            </button>
+            
           </div>
-          <form id="custom-fc-form" class="hidden mt-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 text-right">
-            <input id="custom-fc-q" type="text" required placeholder="السؤال / المصطلح الطبي (الوجه الأمامي)" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold" />
-            <input id="custom-fc-a" type="text" required placeholder="الجواب / الشرح (الوجه الخلفي)" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold" />
-            <input id="custom-fc-img" type="url" placeholder="رابط صورة تشريحية أو ECG (اختياري — من Firebase Storage أو الويب)" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs" />
-            <div class="flex justify-end gap-2">
-              <button id="btn-cancel-custom-fc" type="button" class="px-3 py-1.5 rounded-lg bg-slate-200 text-slate-700 text-[11px] font-bold">إلغاء</button>
-              <button type="submit" class="px-4 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-[11px] font-extrabold">حفظ البطاقة</button>
-            </div>
-          </form>
+          
         </div>
       </div>
 
@@ -1299,6 +1362,18 @@
           </div>
           <div id="gcs-result" class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs font-extrabold text-amber-900 text-center">GCS: 15 / 15 — وعي كامل / إصابة طفيفة</div>
         </div>
+      
+        <div class="bg-white rounded-3xl border border-cyan-200 p-5 shadow-sm space-y-3 md:col-span-2">
+          <h4 class="font-extrabold text-cyan-900 text-sm">👶 حاسبة جرعة الطفل بالوزن (mg/kg/day)</h4>
+          <div class="grid grid-cols-3 gap-2 text-xs">
+            <div><label class="block font-bold mb-1">الوزن (كغ)</label><input id="dos-wt" type="number" step="0.1" placeholder="15" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 bg-white font-bold" /></div>
+            <div><label class="block font-bold mb-1">mg/kg/يوم</label><input id="dos-mgkg" type="number" step="0.1" placeholder="50" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 bg-white font-bold" /></div>
+            <div><label class="block font-bold mb-1">عدد الجرعات</label><input id="dos-doses" type="number" value="3" min="1" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 bg-white font-bold" /></div>
+          </div>
+          <button id="btn-calc-ped-dose" type="button" class="w-full py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-extrabold transition">احسب جرعة الطفل</button>
+          <div id="dos-result" class="hidden p-3 rounded-xl bg-cyan-50 border border-cyan-200 text-xs font-extrabold text-cyan-900 text-center"></div>
+        </div>
+
       </div>
 
       <!-- Tool 4: Medical & Nursing Glossary -->
@@ -1819,6 +1894,16 @@
               state.unlocks[idx].disabled = newDisabled;
               changed = true;
               showToast(newDisabled ? 'تم تعطيل كود التفعيل الخاص بك من قِبل الإدارة' : 'تمت إعادة تفعيل كود الاشتراك الخاص بك');
+              if (newDisabled) {
+                try {
+                  document.querySelectorAll('.fixed.inset-0').forEach(el => {
+                    if (el.id && el.id !== 'code-disabled-modal') el.classList.add('hidden');
+                  });
+                  state.selectedSubjectId = null;
+                  if (typeof renderHome === 'function') renderHome();
+                  document.getElementById('code-disabled-modal')?.classList.remove('hidden');
+                } catch {}
+              }
             }
             if ((state.unlocks[idx].expiresAt || null) !== (data.expiresAt || null)) {
               state.unlocks[idx].expiresAt = data.expiresAt || null;
@@ -3177,48 +3262,7 @@
 
 
     // ==================== STUDENT TOOLS SUITE ====================
-    const GLOSSARY_TERMS = [
-      ['Vital Signs', 'العلامات الحيوية (الحرارة، النبض، التنفس، ضغط الدم)'],
-      ['BP (Blood Pressure)', 'ضغط الدم — الطبيعي للبالغين حوالي 120/80 ملم زئبق'],
-      ['HR (Heart Rate)', 'معدل النبض — الطبيعي للبالغين 60-100 نبضة/دقيقة'],
-      ['RR (Respiratory Rate)', 'معدل التنفس — الطبيعي للبالغين 12-20 نفساً/دقيقة'],
-      ['SpO2', 'تشبّع الأكسجين في الدم — الطبيعي 95%-100%'],
-      ['Temp (Temperature)', 'درجة الحرارة — الفموي الطبيعي 36.5-37.5 م°'],
-      ['IM (Intramuscular)', 'حقن عضلي بزاوية 90 درجة'],
-      ['IV (Intravenous)', 'حقن/تسريب وريدي'],
-      ['SC / SubQ', 'حقن تحت الجلد بزاوية 45 أو 90 درجة'],
-      ['ID (Intradermal)', 'حقن داخل الأدمة بزاوية 10-15 درجة'],
-      ['PO (Per Os)', 'عن طريق الفم'],
-      ['PRN', 'عند الحاجة / عند اللزوم'],
-      ['STAT', 'فوراً وبشكل عاجل'],
-      ['NPO', 'لا شيء عن طريق الفم (صائم)'],
-      ['BID', 'مرتين يومياً'],
-      ['TID', 'ثلاث مرات يومياً'],
-      ['QID', 'أربع مرات يومياً'],
-      ['GCS', 'مقياس غلاسكو للغيبوبة (من 3 إلى 15)'],
-      ['BMI', 'مؤشر كتلة الجسم (الوزن ÷ مربع الطول بالمتر)'],
-      ['CBC', 'تعداد الدم الكامل'],
-      ['ECG / EKG', 'تخطيط القلب الكهربائي'],
-      ['COPD', 'داء الانسداد الرئوي المزمن'],
-      ['DM', 'داء السكري'],
-      ['HTN', 'ارتفاع ضغط الدم'],
-      ['UTI', 'التهاب المسالك البولية'],
-      ['ICU', 'وحدة العناية المشددة'],
-      ['ER', 'قسم الطوارئ'],
-      ['OR', 'غرفة العمليات'],
-      ['Nosocomial Infection', 'عدوى المستشفيات'],
-      ['Asepsis', 'التعقيم ومنع التلوث والعدوى'],
-      ['Tachycardia', 'تسرّع القلب (أكثر من 100/د)'],
-      ['Bradycardia', 'بطء القلب (أقل من 60/د)'],
-      ['Dyspnea', 'ضيق أو صعوبة في التنفس'],
-      ['Cyanosis', 'ازرقاق الجلد أو الأغشية المخاطية بسبب نقص الأكسجين'],
-      ['Edema', 'وذمة / تورم ناتج عن احتباس السوائل'],
-      ['Hypotension', 'انخفاض ضغط الدم'],
-      ['Hypertension', 'ارتفاع ضغط الدم'],
-      ['Anemia', 'فقر الدم'],
-      ['Shock', 'صدمة (نقص تروية الأنسجة)'],
-      ['Fever / Pyrexia', 'حمى / ارتفاع درجة الحرارة']
-    ];
+    const GLOSSARY_TERMS = [["Vital Signs", "العلامات الحيوية (الحرارة، النبض، التنفس، ضغط الدم)"], ["BP (Blood Pressure)", "ضغط الدم — الطبيعي للبالغين حوالي 120/80 ملم زئبق"], ["HR (Heart Rate)", "معدل النبض — الطبيعي للبالغين 60-100 نبضة/دقيقة"], ["RR (Respiratory Rate)", "معدل التنفس — الطبيعي للبالغين 12-20 نفساً/دقيقة"], ["SpO2", "تشبّع الأكسجين في الدم — الطبيعي 95%-100%"], ["Temp (Temperature)", "درجة الحرارة — الفموي الطبيعي 36.5-37.5 م°"], ["IM (Intramuscular)", "حقن عضلي بزاوية 90 درجة"], ["IV (Intravenous)", "حقن/تسريب وريدي"], ["SC / SQ (Subcutaneous)", "حقن تحت الجلد بزاوية 45 درجة"], ["ID (Intradermal)", "حقن داخل الأدمة بزاوية 10-15 درجة (اختبار الحساسية)"], ["PO (Per Os)", "عن طريق الفم"], ["PR (Per Rectum)", "عن طريق المستقيم"], ["SL (Sublingual)", "تحت اللسان"], ["NPO (Nil Per Os)", "صيام تام — لا شيء عن طريق الفم"], ["STAT", "فوراً / على وجه السرعة"], ["PRN (Pro Re Nata)", "عند اللزوم / عند الحاجة"], ["QD / Daily", "مرة واحدة يومياً"], ["BID (Bis In Die)", "مرتين يومياً"], ["TID (Ter In Die)", "ثلاث مرات يومياً"], ["QID (Quater In Die)", "أربع مرات يومياً"], ["AC (Ante Cibum)", "قبل الأكل"], ["PC (Post Cibum)", "بعد الأكل"], ["HS (Hora Somni)", "عند النوم"], ["Hypertension", "ارتفاع ضغط الدم"], ["Hypotension", "انخفاض ضغط الدم"], ["Tachycardia", "تسرّع ضربات القلب (>100 نبضة/دقيقة)"], ["Bradycardia", "بطء ضربات القلب (<60 نبضة/دقيقة)"], ["Tachypnea", "تسرّع التنفس (>20 نفساً/دقيقة)"], ["Bradypnea", "بطء التنفس (<12 نفساً/دقيقة)"], ["Dyspnea", "ضيق أو صعوبة في التنفس"], ["Apnea", "انقطاع التنفس"], ["Orthopnea", "ضيق تنفس عند الاستلقاء يتحسن بالجلوس"], ["Cyanosis", "ازرقاق الجلد أو الأغشية المخاطية بسبب نقص الأكسجين"], ["Edema", "وذمة / تجمّع سوائل في الأنسجة"], ["Anemia", "فقر الدم (نقص الهيموغلوبين أو كريات الدم الحمراء)"], ["Polycythemia", "كثرة كريات الدم الحمراء"], ["Leukocytosis", "ارتفاع كريات الدم البيضاء"], ["Leukopenia", "انخفاض كريات الدم البيضاء"], ["Thrombocytopenia", "نقص الصفيحات الدموية"], ["Thrombocytosis", "ارتفاع الصفيحات الدموية"], ["Sepsis", "إنتان الدم / استجابة التهابية جهازية للعدوى"], ["Septic Shock", "الصدمة الإنتانية"], ["Hypovolemic Shock", "صدمة نقص الحجم"], ["Cardiogenic Shock", "الصدمة القلبية"], ["Anaphylactic Shock", "صدمة تحسسية حادة (تأق)"], ["Neurogenic Shock", "الصدمة العصبية"], ["Asepsis", "التعقيم ومنع التلوث بالجراثيم"], ["Antisepsis", "تطهير الأنسجة الحية"], ["Sterilization", "التعقيم الكامل الذي يقضي على كل الجراثيم والأبواغ"], ["Disinfection", "التطهير الذي يقلل الجراثيم على الأسطح"], ["Nosocomial Infection", "عدوى مكتسبة داخل المستشفى"], ["Isolation Precautions", "احتياطات العزل لمنع انتقال العدوى"], ["Hand Hygiene", "نظافة وتعقيم اليدين"], ["PPE", "معدات الوقاية الشخصية"], ["BLS", "دعم الحياة الأساسي"], ["ACLS", "دعم الحياة القلبي المتقدم"], ["CPR", "الإنعاش القلبي الرئوي"], ["AED", "مزيل الرجفان الخارجي الآلي"], ["Defibrillation", "إزالة الرجفان بصدمة كهربائية"], ["Cardioversion", "تقويم نظم القلب المتزامن"], ["Intubation", "تنبيب رغامي لتأمين مجرى الهواء"], ["Extubation", "نزع الأنبوب الرغامي"], ["Tracheostomy", "فغر الرغامي"], ["Mechanical Ventilation", "التهوية الميكانيكية (جهاز التنفس الصناعي)"], ["Oxygen Therapy", "العلاج بالأكسجين"], ["Nasal Cannula", "قنية أنفية للأكسجين"], ["Simple Face Mask", "قناع أكسجين بسيط"], ["Non-Rebreather Mask", "قناع أكسجين غير معيد للاستنشاق"], ["Bag-Valve-Mask (Ambu Bag)", "حقيبة الأمبو للتهوية اليدوية"], ["Suctioning", "شفط المفرزات من مجرى الهواء"], ["Chest Tube", "أنبوب تفجير الصدر"], ["Pneumothorax", "استرواح الصدر (وجود هواء في الجنب)"], ["Hemothorax", "تدمي الصدر (وجود دم في الجنب)"], ["Pleural Effusion", "انصباب جنبي (سائل حول الرئة)"], ["Pulmonary Edema", "وذمة رئوية"], ["Pulmonary Embolism (PE)", "انسداد رئوي بجلطة دموية"], ["Pneumonia", "التهاب الرئة"], ["Asthma", "الربو القصبي"], ["COPD", "الداء الرئوي الانسدادي المزمن"], ["Bronchitis", "التهاب القصبات"], ["Emphysema", "انتفاخ الرئة"], ["Atelectasis", "انخماص الرئة"], ["Hemoptysis", "نفث الدم / سعال مصحوب بالدم"], ["Epistaxis", "الرعاف / نزف من الأنف"], ["Hypoxia", "نقص الأكسجين في الأنسجة"], ["Hypoxemia", "نقص الأكسجين في الدم الشرياني"], ["Hypercapnia", "ارتفاع ثاني أكسيد الكربون في الدم"], ["Hypocapnia", "انخفاض ثاني أكسيد الكربون في الدم"], ["ABG", "غازات الدم الشرياني"], ["Acidosis", "حُماض (انخفاض pH الدم تحت 7.35)"], ["Alkalosis", "قُلاء (ارتفاع pH الدم فوق 7.45)"], ["Myocardial Infarction (MI)", "احتشاء عضلة القلب (جلطة قلبية)"], ["Angina Pectoris", "الذبحة الصدرية"], ["Heart Failure (HF)", "قصور القلب"], ["Arrhythmia", "اضطراب نظم القلب"], ["Atrial Fibrillation (AFib)", "الرجفان الأذيني"], ["Ventricular Fibrillation (VFib)", "الرجفان البطيني"], ["Ventricular Tachycardia (VTach)", "تسرّع بطيني"], ["Asystole", "توقف النشاط الكهربائي للقلب (خط مسطح)"], ["ECG / EKG", "تخطيط كهربائية القلب"], ["Troponin", "تروبونين (مؤشر حيوي لأذية عضلة القلب)"], ["Atherosclerosis", "تصلب الشرايين العصيدي"], ["DVT", "خثار الأوردة العميقة"], ["Thrombus", "جلطة دموية داخل وعاء دموي"], ["Embolus", "صمّة متنقلة في مجرى الدم"], ["Aneurysm", "أم الدم (توسّع موضعي في جدار الشريان)"], ["Pericarditis", "التهاب التأمور (غلاف القلب)"], ["Endocarditis", "التهاب الشغاف"], ["Myocarditis", "التهاب عضلة القلب"], ["Varicose Veins", "الدوالي الوريدية"], ["Orthostatic Hypotension", "هبوط الضغط الانتصابي"], ["Syncope", "الإغماء المفاجئ"], ["Stroke / CVA", "السكتة الدماغية / الحادث الوعائي الدماغي"], ["TIA", "نوبة إقفارية عابرة"], ["Ischemia", "نقص التروية الدموية لنسيج أو عضو"], ["Hemorrhage", "نزف دموي"], ["Hematoma", "ورم دموي (تجمع دم تحت الجلد أو في نسيج)"], ["Epilepsy", "الصرع"], ["Seizure", "نوبة اختلاجية"], ["Meningitis", "التهاب السحايا"], ["Encephalitis", "التهاب الدماغ"], ["Hydrocephalus", "استسقاء الرأس"], ["ICP", "الضغط داخل القحف"], ["GCS (Glasgow Coma Scale)", "مقياس غلاسكو للغيبوبة (3 إلى 15)"], ["Coma", "الغيبوبة / فقدان الوعي العميق"], ["Delirium", "الهذيان / اضطراب وعي حاد مؤقت"], ["Dementia", "الخرف / تدهور معرفي مزمن"], ["Paraplegia", "شلل نصفي سفلي"], ["Hemiplegia", "شلل نصفي طولي (أحد جانبي الجسم)"], ["Quadriplegia", "شلل رباعي"], ["Aphasia", "الحبسة الكلامية"], ["Dysphagia", "عسر البلع"], ["Vertigo", "الدوار"], ["Tinnitus", "طنين الأذن"], ["Neuropathy", "اعتلال الأعصاب المحيطية"], ["Paresthesia", "التنميل أو الوخز"], ["Diabetes Mellitus (DM)", "داء السكري"], ["Hyperglycemia", "ارتفاع سكر الدم"], ["Hypoglycemia", "انخفاض سكر الدم"], ["DKA", "الحماض الكيتوني السكري"], ["HHS", "حالة فرط الأسمولية السكري"], ["HbA1c", "الخضاب الغلوكوزي (معدل السكر لـ 3 أشهر)"], ["Insulin", "هرمون الأنسولين الخافض لسكر الدم"], ["Glucagon", "هرمون الغلوكاغون الرافع لسكر الدم"], ["Hypothyroidism", "قصور الغدة الدرقية"], ["Hyperthyroidism", "فرط نشاط الغدة الدرقية"], ["Goiter", "تضخم الغدة الدرقية (السلعة)"], ["Thyroid Storm", "العاصفة الدرقية (حالة طارئة)"], ["Cushing Syndrome", "متلازمة كوشينغ (زيادة الكورتيزول)"], ["Addison Disease", "مرض أديسون (قصور الكظر)"], ["SIADH", "متلازمة الإفراز غير الملائم للهرمون المضاد للإدرار"], ["Diabetes Insipidus", "السكري الكاذب"], ["Hyperkalemia", "ارتفاع بوتاسيوم الدم"], ["Hypokalemia", "انخفاض بوتاسيوم الدم"], ["Hypernatremia", "ارتفاع صوديوم الدم"], ["Hyponatremia", "انخفاض صوديوم الدم"], ["Hypercalcemia", "ارتفاع كالسيوم الدم"], ["Hypocalcemia", "انخفاض كالسيوم الدم"], ["Hypermagnesemia", "ارتفاع مغنيسيوم الدم"], ["Hypomagnesemia", "انخفاض مغنيسيوم الدم"], ["Dehydration", "التجفاف / نقص سوائل الجسم"], ["Fluid Overload", "زيادة حمل السوائل"], ["Acute Kidney Injury (AKI)", "أذية الكلية الحادة"], ["Chronic Kidney Disease (CKD)", "داء الكلية المزمن"], ["Dialysis", "التحال / غسيل الكلى"], ["Hemodialysis", "التحال الدموي"], ["Peritoneal Dialysis", "التحال البريتواني"], ["Oliguria", "قلة البول (<400 مل/يوم)"], ["Anuria", "انقطاع البول (<100 مل/يوم)"], ["Polyuria", "كثرة التبول"], ["Dysuria", "عسر وحرقة أثناء التبول"], ["Hematuria", "بيلة دموية"], ["Proteinuria", "بيلة بروتينية"], ["Nocturia", "التبول الليلي المتكرر"], ["Urinary Retention", "احتباس البول"], ["Incontinence", "سلس البول أو البراز"], ["Foley Catheter", "قسطرة بولية مستقرة (فولي)"], ["UTI", "التهاب المسالك البولية"], ["Pyelonephritis", "التهاب الحويضة والكلية"], ["Nephrolithiasis", "حصيات الكلى"], ["Glomerulonephritis", "التهاب كبيبات الكلى"], ["BPH", "تضخم البروستات الحميد"], ["Gastritis", "التهاب المعدة"], ["GERD", "الارتجاع المعدي المريئي"], ["Peptic Ulcer", "القرحة الهضمية"], ["Appendicitis", "التهاب الزائدة الدودية"], ["Cholecystitis", "التهاب المرارة"], ["Pancreatitis", "التهاب البنكرياس"], ["Hepatitis", "التهاب الكبد"], ["Cirrhosis", "تشمع الكبد"], ["Ascites", "الحبن (تجمع سوائل في البطن)"], ["Jaundice", "اليرقان (اصفرار الجلد والصلبة)"], ["Melena", "براز أسود زفتي (نزف هضمي علوي)"], ["Hematemesis", "قيء دموي"], ["Diarrhea", "الإسهال"], ["Constipation", "الإمساك"], ["Ileus", "العلوص / انسداد الأمعاء الوظيفي"], ["Bowel Obstruction", "انسداد الأمعاء"], ["Peritonitis", "التهاب الصفاق (البريتوان)"], ["Colostomy", "فغر القولون"], ["Ileostomy", "فغر اللفائفي"], ["NG Tube", "الأنبوب الأنفي المعدي"], ["TPN", "التغذية الوريدية الكلية"], ["Enteral Feeding", "التغذية المعوية عبر الأنبوب"], ["Fracture", "كسر في العظم"], ["Dislocation", "خلع في المفصل"], ["Sprain", "التواء الأربطة"], ["Strain", "شدّ عضلي أو تمزق وتر"], ["Osteoporosis", "هشاشة العظام"], ["Osteoarthritis", "الفصال العظمي التنكسي"], ["Rheumatoid Arthritis", "التهاب المفاصل الروماتويدي"], ["Osteomyelitis", "التهاب العظم والنقي"], ["Compartment Syndrome", "متلازمة الحيّز (حالة إسعافية)"], ["Amputation", "البتر"], ["Cast Care", "العناية بالجبيرة"], ["Traction", "الشدّ العظمي"], ["Immobilization", "تثبيت الطرف المصاب"], ["Dressing Change", "تغيير الضماد"], ["Suture", "غرزة جراحية"], ["Staples", "مشابك جراحية"], ["Debridement", "تنضير الجرح (إزالة الأنسجة الميتة)"], ["Pressure Ulcer", "قرحة الفراش / قرحة الضغط"], ["Necrosis", "نخر / موت الأنسجة"], ["Gangrene", "الغرغرينا"], ["Abscess", "خراج / تجمع قيحي"], ["Cellulitis", "التهاب النسيج الخلوي"], ["Erythema", "احمرار الجلد"], ["Pruritus", "حكة جلدية"], ["Urticaria", "الشرى / طفح تحسسي بارز"], ["Alopecia", "تساقط الشعر"], ["Laceration", "جرح متهتك أو قطعي"], ["Abrasion", "سحجة جلدية"], ["Contusion", "كدمة"], ["Burn", "حرق"], ["Rule of Nines", "قاعدة التسعات لتقدير مساحة الحروق"], ["Gestational Age", "العمر الحملي بالأسابيع"], ["Gravida", "عدد مرات الحمل"], ["Para", "عدد الولادات"], ["Antenatal Care", "الرعاية قبل الولادة"], ["Postpartum Care", "الرعاية بعد الولادة"], ["Preeclampsia", "ما قبل الإرجاج"], ["Eclampsia", "الإرجاج (اختلاجات في الحمل)"], ["Placenta Previa", "المشيمة المنزاحة"], ["Abruptio Placentae", "انفصال المشيمة الباكر"], ["Ectopic Pregnancy", "الحمل خارج الرحم"], ["Postpartum Hemorrhage", "النزف التالي للولادة"], ["C-Section", "الولادة القيصرية"], ["Episiotomy", "بضع الفرج أثناء الولادة"], ["Lochia", "الهُلاب / المفرزات الرحمية بعد الولادة"], ["APGAR Score", "مقياس أبغار لتقييم المولود عند الولادة"], ["Neonatal Jaundice", "اليرقان الولادي"], ["Phototherapy", "العلاج الضوئي ليرقان حديثي الولادة"], ["Premature Infant", "مولود خديج (قبل 37 أسبوعاً)"], ["Incubator", "حاضنة الأطفال الخدّج"], ["Colostrum", "اللبأ (الحليب الأول بعد الولادة)"], ["Breastfeeding", "الرضاعة الطبيعية"], ["Immunization", "التطعيم / اللقاحات"], ["Febrile Seizure", "اختلاج حراري عند الأطفال"], ["Croup", "الخناق (التهاب حنجرة ورغامى عند الأطفال)"], ["RSV", "الفيروس المخلوي التنفسي"], ["Bronchiolitis", "التهاب القصيبات الشعرية"], ["Otitis Media", "التهاب الأذن الوسطى"], ["Tonsillitis", "التهاب اللوزتين"], ["Appendectomy", "استئصال الزائدة الدودية"], ["Cholecystectomy", "استئصال المرارة"], ["Hysterectomy", "استئصال الرحم"], ["Mastectomy", "استئصال الثدي"], ["Nephrectomy", "استئصال الكلية"], ["Splenectomy", "استئصال الطحال"], ["Thyroidectomy", "استئصال الغدة الدرقية"], ["Biopsy", "خزعة لفحص الأنسجة"], ["Endoscopy", "التنظير الداخلي"], ["Colonoscopy", "تنظير القولون"], ["Bronchoscopy", "تنظير القصبات"], ["Laparoscopy", "تنظير البطن الجراحي"], ["Lumbar Puncture", "البزل القطني"], ["Paracentesis", "بزل البطن"], ["Thoracentesis", "بزل الصدر"], ["Venipuncture", "بزل الوريد لسحب الدم"], ["Cannulation", "تركيب قثطرة وريدية (كانيولا)"], ["Blood Transfusion", "نقل الدم"], ["Crossmatch", "اختبار التوافق قبل نقل الدم"], ["Hemolysis", "انحلال الدم"], ["Antibiotic", "مضاد حيوي"], ["Analgesic", "مسكن ألم"], ["Antipyretic", "خافض حرارة"], ["Antiemetic", "مضاد قيء"], ["Anticoagulant", "مضاد تخثر"], ["Antiplatelet", "مضاد لتكدس الصفيحات"], ["Antihypertensive", "خافض لضغط الدم"], ["Diuretic", "مدرّ للبول"], ["Bronchodilator", "موسع للقصبات"], ["Corticosteroid", "ستيروئيد قشري مضاد للالتهاب"], ["Antihistamine", "مضاد هيستامين للحساسية"], ["Anticonvulsant", "مضاد للاختلاجات"], ["Sedative", "مهدّئ"], ["Anesthetic", "مخدّر"], ["Vasopressor", "رافع للضغط ومقبض للأوعية"], ["Antidote", "ترياق مضاد للتسمم"], ["Side Effect", "تأثير جانبي"], ["Adverse Reaction", "تفاعل دوائي ضار"], ["Contraindication", "مضاد استطباب"], ["Indication", "استطباب / سبب استخدام الدواء"], ["Dosage", "الجرعة الدوائية"], ["Half-life", "عمر النصف للدواء"], ["CBC", "تعداد الدم الكامل"], ["WBC", "كريات الدم البيضاء"], ["RBC", "كريات الدم الحمراء"], ["Hb / Hgb", "الهيموغلوبين"], ["Hct", "الهيماتوكريت (تكدس الدم)"], ["PLT", "الصفيحات الدموية"], ["INR", "النسبة المعيارية الدولية لتخثر الدم"], ["PT", "زمن البروثرومبين"], ["PTT / aPTT", "زمن الثرومبوبلاستين الجزئي"], ["CRP", "البروتين المتفاعل C"], ["ESR", "سرعة تثفل الكريات الحمر"], ["BUN", "نتروجين يوريا الدم"], ["Creatinine", "الكرياتينين (وظيفة الكلية)"], ["eGFR", "معدل الرشح الكبيبي المقدر"], ["AST / SGOT", "إنزيم الكبد AST"], ["ALT / SGPT", "إنزيم الكبد ALT"], ["ALP", "الفوسفاتاز القلوية"], ["Bilirubin", "البيليروبين"], ["Albumin", "الألبومين"], ["Lactate", "اللاكتات (مؤشر نقص تروية الأنسجة)"], ["Urinalysis", "تحليل البول"], ["Sputum Culture", "زرع القشع"], ["Blood Culture", "زرع الدم"], ["Wound Swab", "مسحة من الجرح"], ["X-Ray", "التصوير الشعاعي البسيط"], ["CT Scan", "التصوير المقطعي المحوسب"], ["MRI", "التصوير بالرنين المغناطيسي"], ["Ultrasound", "التصوير بالأمواج فوق الصوتية (إيكو)"], ["Echocardiogram", "تخطيط صدى القلب"], ["Normal Saline 0.9%", "السيروم الملحي الفيزيولوجي"], ["Ringer's Lactate", "سيروم رينغر لاكتات"], ["D5W", "سيروم دكستروز 5%"], ["D5NS", "سيروم دكستروز 5% في ملحي 0.9%"], ["Infusion Pump", "مضخة التسريب الوريدي"], ["Syringe Pump", "مضخة المحاقن الدقيقة"], ["Drip Rate", "معدل التقطير بالدقيقة"], ["Intake & Output", "موازنة الوارد والصادر من السوائل"], ["Patient Safety", "سلامة المريض"], ["Informed Consent", "الموافقة المستنيرة"], ["Triage", "فرز المرضى حسب الأولوية الإسعافية"], ["Palliative Care", "الرعاية التلطيفية"], ["Rehabilitation", "إعادة التأهيل"], ["Range of Motion", "تمارين مدى حركة المفاصل"], ["Semi-Fowler Position", "وضعية نصف جالس (30-45 درجة)"], ["High-Fowler Position", "وضعية الجلوس العالي (60-90 درجة)"], ["Supine Position", "وضعية الاستلقاء على الظهر"], ["Prone Position", "وضعية الاستلقاء على البطن"], ["Lateral Position", "وضعية الاستلقاء الجانبي"], ["Trendelenburg Position", "وضعية ترندلنبرغ"], ["Lithotomy Position", "وضعية الولادة / تفتيت الحصيات"], ["Recovery Position", "وضعية الإفاقة الجانبية"], ["Pain Scale", "مقياس تقييم شدة الألم (0 إلى 10)"], ["Acute Pain", "ألم حاد قصير الأمد"], ["Chronic Pain", "ألم مزمن طويل الأمد"], ["Referred Pain", "ألم راجع"], ["Fever / Pyrexia", "الحمى / ارتفاع الحرارة"], ["Chills / Rigors", "القشعريرة والارتجاف"], ["Diaphoresis", "التعرّق الغزير"], ["Nausea", "الغثيان"], ["Vomiting / Emesis", "القيء"], ["Anorexia", "فقدان الشهية"], ["Cachexia", "الهزال الشديد"], ["Obesity", "السمنة"], ["BMI", "مؤشر كتلة الجسم"], ["Allergy", "الحساسية"], ["Anaphylaxis", "التأق / رد فعل تحسسي خطير"], ["Inflammation", "الالتهاب"], ["Infection", "العدوى"], ["Congenital", "خلقي"], ["Idiopathic", "مجهول السبب"], ["Iatrogenic", "ناجم عن إجراء طبي أو دوائي"], ["Benign", "حميد (غير سرطاني)"], ["Malignant", "خبيث (سرطاني)"], ["Metastasis", "انتشار / نقائل سرطانية"], ["Prognosis", "الإنذار / التوقع المستقبلي للمرض"], ["Diagnosis", "التشخيص الطبي"], ["Differential Diagnosis", "التشخيص التفريقي"], ["Symptomatic", "عرضي / مصحوب بأعراض"], ["Asymptomatic", "لا عرضي"], ["Acute", "حاد"], ["Chronic", "مزمن"], ["Subacute", "تحت حاد"], ["Remission", "هجوع المرض"], ["Relapse", "انتكاس / عودة المرض"], ["Complication", "اختلاط / مضاعفة مرضية"], ["Prophylaxis", "الوقاية الدوائية أو الطبية"], ["Screening", "الفحص المسحي المبكر"], ["Cardiac Output", "نتاج القلب"], ["Stroke Volume", "حجم الضربة القلبية"], ["Preload", "الحمل القبلي على القلب"], ["Afterload", "الحمل البعدي على القلب"], ["Perfusion", "التروية الدموية للأعضاء"], ["Hemostasis", "الإرقاء / إيقاف النزف"], ["Coagulation", "تخثر الدم"], ["Homeostasis", "الاستتباب / توازن البيئة الداخلية"], ["Metabolism", "الاستقلاب / الأيض"], ["Catabolism", "الهدم الأيضي"], ["Anabolism", "البناء الأيضي"], ["Heart", "القلب"], ["Lung", "الرئة"], ["Liver", "الكبد"], ["Kidney", "الكلية"], ["Brain", "الدماغ"], ["Stomach", "المعدة"], ["Spleen", "الطحال"], ["Pancreas", "البنكرياس"], ["Gallbladder", "المرارة"], ["Thyroid", "الغدة الدرقية"], ["Parathyroid", "جارات الدرق"], ["Adrenal Gland", "الغدة الكظرية"], ["Pituitary", "الغدة النخامية"], ["Thymus", "الغدة الصعترية"], ["Esophagus", "المريء"], ["Duodenum", "الإثني عشري"], ["Jejunum", "الصائم"], ["Ileum", "اللفائفي"], ["Cecum", "الأعور"], ["Colon", "القولون"], ["Rectum", "المستقيم"], ["Anus", "الشرج"], ["Trachea", "الرغامى"], ["Bronchus", "القصبة الهوائية"], ["Alveolus", "السنخ الرئوي"], ["Larynx", "الحنجرة"], ["Pharynx", "البلعوم"], ["Diaphragm", "الحجاب الحاجز"], ["Pleura", "الجنب"], ["Pericardium", "التأمور"], ["Myocardium", "عضلة القلب"], ["Endocardium", "شغاف القلب"], ["Aorta", "الأبهر"], ["Vena Cava", "الوريد الأجوف"], ["Pulmonary Artery", "الشريان الرئوي"], ["Pulmonary Vein", "الوريد الرئوي"], ["Coronary Artery", "الشريان التاجي"], ["Carotid Artery", "الشريان السباتي"], ["Femoral Artery", "الشريان الفخذي"], ["Radial Artery", "الشريان الكعبري"], ["Brachial Artery", "الشريان العضدي"], ["Jugular Vein", "الوريد الوداجي"], ["Subclavian Vein", "الوريد تحت الترقوة"], ["Portal Vein", "الوريد البابي"], ["Ureter", "الحالب"], ["Bladder", "المثانة البولية"], ["Urethra", "الإحليل"], ["Prostate", "البروستات"], ["Testis", "الخصية"], ["Ovary", "المبيض"], ["Uterus", "الرحم"], ["Cervix", "عنق الرحم"], ["Fallopian Tube", "قناة فالوب"], ["Vagina", "المهبل"], ["Placenta", "المشيمة"], ["Umbilical Cord", "الحبل السري"], ["Spinal Cord", "الحبل الشوكي"], ["Cerebellum", "المخيخ"], ["Brainstem", "جذع الدماغ"], ["Hypothalamus", "تحت المهاد"], ["Thalamus", "المهاد"], ["Medulla", "البصلة السيسائية"], ["Meninges", "السحايا"], ["Sciatic Nerve", "العصب الوركي"], ["Vagus Nerve", "العصب المبهم"], ["Optic Nerve", "العصب البصري"], ["Facial Nerve", "العصب الوجهي"], ["Femur", "عظم الفخذ"], ["Tibia", "الظنبوب"], ["Fibula", "الشظية"], ["Humerus", "العضد"], ["Radius", "الكعبرة"], ["Ulna", "الزند"], ["Clavicle", "الترقوة"], ["Scapula", "لوح الكتف"], ["Sternum", "القص"], ["Rib", "الضلع"], ["Pelvis", "الحوض"], ["Vertebra", "الفقرة"], ["Sacrum", "العجز"], ["Coccyx", "العصعص"], ["Cranium", "الجمجمة"], ["Mandible", "الفك السفلي"], ["Maxilla", "الفك العلوي"], ["Patella", "الرضفة"], ["Bone Marrow", "نقي العظم"], ["Cartilage", "الغضروف"], ["Ligament", "الرباط"], ["Tendon", "الوتر"], ["Epidermis", "البشرة"], ["Dermis", "الأدمة"], ["Cornea", "القرنية"], ["Retina", "الشبكية"], ["Iris", "القزحية"], ["Pupil", "الحدقة"], ["Sclera", "الصلبة"], ["Conjunctiva", "الملتحمة"], ["Cochlea", "القوقعة"], ["Tympanic Membrane", "غشاء الطبل"], ["Lymph Node", "العقدة اللمفاوية"], ["Tonsil", "اللوزة"], ["Peritoneum", "الصفاق"], ["Appendix", "الزائدة الدودية"], ["Bile Duct", "القناة الصفراوية"], ["Nephron", "الكليون"], ["Glomerulus", "الكبيبة الكلوية"], ["Mitral Valve", "الصمام التاجي"], ["Aortic Valve", "الصمام الأبهري"], ["Tricuspid Valve", "الصمام ثلاثي الشرف"], ["Pulmonic Valve", "الصمام الرئوي"], ["Right Atrium", "الأذين الأيمن"], ["Left Atrium", "الأذين الأيسر"], ["Right Ventricle", "البطين الأيمن"], ["Left Ventricle", "البطين الأيسر"], ["SA Node", "العقدة الجيبية الأذينية"], ["AV Node", "العقدة الأذينية البطينية"], ["Capillary", "الشعيرة الدموية"], ["Arteriole", "الشرين"], ["Venule", "الوريد الصغير"], ["Hyper-", "بادئة: زيادة أو ارتفاع"], ["Hypo-", "بادئة: نقص أو انخفاض"], ["Tachy-", "بادئة: تسرّع"], ["Brady-", "بادئة: بطء"], ["Dys-", "بادئة: عسر أو خلل"], ["Poly-", "بادئة: كثرة أو تعدّد"], ["Oligo-", "بادئة: قلّة"], ["Hemi-", "بادئة: نصف"], ["Peri-", "بادئة: حول"], ["Endo-", "بادئة: داخل"], ["Epi-", "بادئة: فوق"], ["Sub-", "بادئة: تحت"], ["Inter-", "بادئة: بين"], ["Intra-", "بادئة: ضمن"], ["Macro-", "بادئة: كبير"], ["Micro-", "بادئة: صغير"], ["Neo-", "بادئة: جديد"], ["Pseudo-", "بادئة: كاذب"], ["Post-", "بادئة: بعد"], ["Pre-", "بادئة: قبل"], ["Hydro-", "بادئة: ماء / سائل"], ["Hemato-", "بادئة: دم"], ["Neuro-", "بادئة: عصب"], ["Cardio-", "بادئة: قلب"], ["Pneumo-", "بادئة: رئة / هواء"], ["Gastro-", "بادئة: معدة"], ["Hepato-", "بادئة: كبد"], ["Nephro-", "بادئة: كلية"], ["Osteo-", "بادئة: عظم"], ["Myo-", "بادئة: عضلة"], ["Dermato-", "بادئة: جلد"], ["Ophthalmo-", "بادئة: عين"], ["Oto-", "بادئة: أذن"], ["Rhino-", "بادئة: أنف"], ["Arthro-", "بادئة: مفصل"], ["Chole-", "بادئة: صفراء / مرارة"], ["Cysto-", "بادئة: مثانة"], ["Encephalo-", "بادئة: دماغ"], ["Hystero-", "بادئة: رحم"], ["Thrombo-", "بادئة: خثرة / جلطة"], ["Leuko-", "بادئة: أبيض"], ["Erythro-", "بادئة: أحمر"], ["-itis", "لاحقة: التهاب"], ["-ectomy", "لاحقة: استئصال جراحي"], ["-otomy", "لاحقة: شق جراحي"], ["-ostomy", "لاحقة: فغر / فتحة جراحية"], ["-scopy", "لاحقة: تنظير"], ["-graphy", "لاحقة: تصوير"], ["-gram", "لاحقة: صورة أو مخطط"], ["-megaly", "لاحقة: تضخم"], ["-pathy", "لاحقة: اعتلال أو مرض"], ["-algia", "لاحقة: ألم"], ["-emia", "لاحقة: حالة في الدم"], ["-uria", "لاحقة: حالة في البول"], ["-penia", "لاحقة: نقص أو قلة"], ["-cytosis", "لاحقة: زيادة خلايا"], ["-plasia", "لاحقة: نمو نسيجي"], ["-plegia", "لاحقة: شلل"], ["-paresis", "لاحقة: ضعف حركي"], ["-rrhagia", "لاحقة: نزف"], ["-rrhea", "لاحقة: سيلان / إفراز"], ["-stenosis", "لاحقة: تضيّق"], ["-sclerosis", "لاحقة: تصلّب"], ["-lysis", "لاحقة: تحلل"], ["-plasty", "لاحقة: رأب / ترميم"], ["-centesis", "لاحقة: بزل سائل"], ["-oma", "لاحقة: ورم"], ["-osis", "لاحقة: حالة مرضية"], ["Paracetamol", "مسكن ألم وخافض حرارة"], ["Ibuprofen", "مضاد التهاب غير ستيروئيدي"], ["Aspirin", "مضاد صفيحات ومسكن"], ["Morphine", "مسكن أفيوني قوي"], ["Fentanyl", "مسكن أفيوني سريع وقوي"], ["Tramadol", "مسكن ألم متوسط إلى شديد"], ["Naloxone", "ترياق مضاد للأفيونات"], ["Amoxicillin", "مضاد حيوي بنسلين"], ["Ceftriaxone", "مضاد حيوي سيفالوسبورين جيل ثالث"], ["Azithromycin", "مضاد حيوي ماكروليد"], ["Ciprofloxacin", "مضاد حيوي فلوروكينولون"], ["Metronidazole", "مضاد للاهوائيات والطفيليات"], ["Vancomycin", "مضاد حيوي للمقاومة MRSA"], ["Gentamicin", "مضاد حيوي أمينوغليكوزيد"], ["Meropenem", "مضاد حيوي كاربابينيم"], ["Heparin", "مضاد تخثر سريع (يراقب بـ aPTT)"], ["Enoxaparin", "هيبارين منخفض الوزن الجزيئي"], ["Warfarin", "مضاد تخثر فموي (يراقب بـ INR)"], ["Protamine Sulfate", "ترياق الهيبارين"], ["Vitamin K", "ترياق الوارفارين"], ["Clopidogrel", "مضاد تكدس صفيحات"], ["Atorvastatin", "خافض كوليسترول"], ["Furosemide", "مدرّ بول عروي"], ["Spironolactone", "مدرّ بول حافظ للبوتاسيوم"], ["Mannitol", "مدرّ بول أسموزي"], ["Amlodipine", "حاصر قنوات كالسيوم للضغط"], ["Captopril", "مثبط ACE للضغط"], ["Losartan", "حاصر مستقبلات أنجيوتنسين"], ["Metoprolol", "حاصر بيتا للقلب والضغط"], ["Digoxin", "مقوٍّ لعضلة القلب"], ["Amiodarone", "مضاد اضطراب النظم القلبي"], ["Atropine", "رافع نبض إسعافي"], ["Epinephrine", "أدرينالين لتوقف القلب والتأق"], ["Norepinephrine", "رافع ضغط للصدمة الإنتانية"], ["Dopamine", "داعم للضغط والنتاج القلبي"], ["Nitroglycerin", "موسع أوعية للذبحة الصدرية"], ["Salbutamol", "موسع قصبات سريع"], ["Dexamethasone", "ستيروئيد قوي مضاد للالتهاب"], ["Hydrocortisone", "ستيروئيد إسعافي"], ["Omeprazole", "مثبط مضخة البروتون"], ["Metoclopramide", "مضاد قيء"], ["Ondansetron", "مضاد قيء قوي"], ["Metformin", "خافض سكر فموي"], ["Regular Insulin", "أنسولين سريع المفعول"], ["Levothyroxine", "بديل هرمون الغدة الدرقية"], ["Oxytocin", "محفز طلق ومقبض رحم"], ["Magnesium Sulfate", "مانع اختلاج بما قبل الإرجاج"], ["Calcium Gluconate", "كالسيوم وريدي لحماية القلب"], ["Potassium Chloride", "تعويض البوتاسيوم الوريدي ببطء"], ["Sodium Bicarbonate", "مصحح للحماض الشديد"], ["Diazepam", "مهدئ ومضاد اختلاج"], ["Midazolam", "مهدئ سريع للإجراءات"], ["Propofol", "مخدّر وريدي"], ["Lidocaine", "مخدّر موضعي ومضاد نظم"], ["Acetylcysteine", "ترياق تسمم الباراسيتامول"], ["Flumazenil", "ترياق البنزوديازيبينات"], ["Sodium (Na+)", "الصوديوم (135-145 mEq/L)"], ["Potassium (K+)", "البوتاسيوم (3.5-5.0 mEq/L)"], ["Calcium (Ca2+)", "الكالسيوم (8.5-10.5 mg/dL)"], ["Magnesium (Mg2+)", "المغنيسيوم (1.7-2.2 mg/dL)"], ["Chloride (Cl-)", "الكلور (98-106 mEq/L)"], ["Bicarbonate (HCO3)", "البيكربونات (22-26 mEq/L)"], ["PaCO2", "ضغط CO2 الشرياني (35-45 ملم زئبق)"], ["PaO2", "ضغط O2 الشرياني (80-100 ملم زئبق)"], ["TSH", "الهرمون المحفز للدرق"], ["Cortisol", "هرمون الكورتيزول"], ["Lipase", "إنزيم الليباز للبنكرياس"], ["Amylase", "إنزيم الأميلاز"], ["D-Dimer", "دي-دايمر لتحري الجلطات"], ["BNP", "مؤشر قصور القلب"], ["Ferritin", "مخزون الحديد في الجسم"], ["Procalcitonin", "مؤشر الإنتان الجرثومي"], ["qSOFA", "تقييم سريع لخطر الإنتان"], ["CURB-65", "مقياس شدة ذات الرئة"], ["NEWS Score", "مقياس الإنذار المبكر"], ["Braden Scale", "مقياس خطر قرحات الفراش"], ["Morse Fall Scale", "مقياس خطر السقوط"], ["SBAR", "أداة التواصل التمريضي المنظم"], ["ADPIE", "خطوات العملية التمريضية"], ["Code Blue", "نداء توقف القلب والتنفس"], ["Cardio Inflammation", "التهاب قلبي"], ["Pulmonary Inflammation", "التهاب رئوي"], ["Hepatic Inflammation", "التهاب كبدي"], ["Renal Inflammation", "التهاب كلوي"], ["Neurologic Inflammation", "التهاب عصبي"], ["Gastric Inflammation", "التهاب معدي"], ["Intestinal Inflammation", "التهاب معوي"], ["Biliary Inflammation", "التهاب صفراوي"], ["Pancreatic Inflammation", "التهاب بنكرياسي"], ["Thyroid Inflammation", "التهاب درقي"], ["Adrenal Inflammation", "التهاب كظري"], ["Vascular Inflammation", "التهاب وعائي"], ["Arterial Inflammation", "التهاب شرياني"], ["Venous Inflammation", "التهاب وريدي"], ["Musculoskeletal Inflammation", "التهاب عضلي هيكلي"], ["Dermatologic Inflammation", "التهاب جلدي"], ["Ophthalmic Inflammation", "التهاب عيني"], ["Otic Inflammation", "التهاب أذني"], ["Nasal Inflammation", "التهاب أنفي"], ["Oral Inflammation", "التهاب فموي"], ["Pharyngeal Inflammation", "التهاب بلعومي"], ["Laryngeal Inflammation", "التهاب حنجري"], ["Tracheal Inflammation", "التهاب رغامي"], ["Bronchial Inflammation", "التهاب قصبي"], ["Pleural Inflammation", "التهاب جنبي"], ["Pericardial Inflammation", "التهاب تأموري"], ["Peritoneal Inflammation", "التهاب صفاقي"], ["Uterine Inflammation", "التهاب رحمي"], ["Ovarian Inflammation", "التهاب مبيضي"], ["Cervical Inflammation", "التهاب عنقي"], ["Prostatic Inflammation", "التهاب بروستاتي"], ["Testicular Inflammation", "التهاب خصوي"], ["Spinal Inflammation", "التهاب شوكي"], ["Cerebral Inflammation", "التهاب دماغي"], ["Peripheral Inflammation", "التهاب محيطي"], ["Lymphatic Inflammation", "التهاب لمفاوي"], ["Hematologic Inflammation", "التهاب دموي"], ["Immunologic Inflammation", "التهاب مناعي"], ["Endocrine Inflammation", "التهاب غدّي"], ["Metabolic Inflammation", "التهاب استقلابي"], ["Electrolyte Inflammation", "التهاب شوارد"], ["Pelvic Inflammation", "التهاب حوضي"], ["Thoracic Inflammation", "التهاب صدري"], ["Abdominal Inflammation", "التهاب بطني"], ["Cranial Inflammation", "التهاب قحفي"], ["Vertebral Inflammation", "التهاب فقري"], ["Femoral Inflammation", "التهاب فخذي"], ["Brachial Inflammation", "التهاب عضدي"], ["Radial Inflammation", "التهاب كعبري"], ["Pelvic Floor Inflammation", "التهاب قاع الحوض"], ["Myocardial Inflammation", "التهاب عضلة القلب"], ["Coronary Inflammation", "التهاب تاجي"], ["Carotid Inflammation", "التهاب سباتي"], ["Cardio Dysfunction", "خلل وظيفي قلبي"], ["Pulmonary Dysfunction", "خلل وظيفي رئوي"], ["Hepatic Dysfunction", "خلل وظيفي كبدي"], ["Renal Dysfunction", "خلل وظيفي كلوي"], ["Neurologic Dysfunction", "خلل وظيفي عصبي"], ["Gastric Dysfunction", "خلل وظيفي معدي"], ["Intestinal Dysfunction", "خلل وظيفي معوي"], ["Biliary Dysfunction", "خلل وظيفي صفراوي"], ["Pancreatic Dysfunction", "خلل وظيفي بنكرياسي"], ["Thyroid Dysfunction", "خلل وظيفي درقي"], ["Adrenal Dysfunction", "خلل وظيفي كظري"], ["Vascular Dysfunction", "خلل وظيفي وعائي"], ["Arterial Dysfunction", "خلل وظيفي شرياني"], ["Venous Dysfunction", "خلل وظيفي وريدي"], ["Musculoskeletal Dysfunction", "خلل وظيفي عضلي هيكلي"], ["Dermatologic Dysfunction", "خلل وظيفي جلدي"], ["Ophthalmic Dysfunction", "خلل وظيفي عيني"], ["Otic Dysfunction", "خلل وظيفي أذني"], ["Nasal Dysfunction", "خلل وظيفي أنفي"], ["Oral Dysfunction", "خلل وظيفي فموي"], ["Pharyngeal Dysfunction", "خلل وظيفي بلعومي"], ["Laryngeal Dysfunction", "خلل وظيفي حنجري"], ["Tracheal Dysfunction", "خلل وظيفي رغامي"], ["Bronchial Dysfunction", "خلل وظيفي قصبي"], ["Pleural Dysfunction", "خلل وظيفي جنبي"], ["Pericardial Dysfunction", "خلل وظيفي تأموري"], ["Peritoneal Dysfunction", "خلل وظيفي صفاقي"], ["Uterine Dysfunction", "خلل وظيفي رحمي"], ["Ovarian Dysfunction", "خلل وظيفي مبيضي"], ["Cervical Dysfunction", "خلل وظيفي عنقي"], ["Prostatic Dysfunction", "خلل وظيفي بروستاتي"], ["Testicular Dysfunction", "خلل وظيفي خصوي"], ["Spinal Dysfunction", "خلل وظيفي شوكي"], ["Cerebral Dysfunction", "خلل وظيفي دماغي"], ["Peripheral Dysfunction", "خلل وظيفي محيطي"], ["Lymphatic Dysfunction", "خلل وظيفي لمفاوي"], ["Hematologic Dysfunction", "خلل وظيفي دموي"], ["Immunologic Dysfunction", "خلل وظيفي مناعي"], ["Endocrine Dysfunction", "خلل وظيفي غدّي"], ["Metabolic Dysfunction", "خلل وظيفي استقلابي"], ["Electrolyte Dysfunction", "خلل وظيفي شوارد"], ["Pelvic Dysfunction", "خلل وظيفي حوضي"], ["Thoracic Dysfunction", "خلل وظيفي صدري"], ["Abdominal Dysfunction", "خلل وظيفي بطني"], ["Cranial Dysfunction", "خلل وظيفي قحفي"], ["Vertebral Dysfunction", "خلل وظيفي فقري"], ["Femoral Dysfunction", "خلل وظيفي فخذي"], ["Brachial Dysfunction", "خلل وظيفي عضدي"], ["Radial Dysfunction", "خلل وظيفي كعبري"], ["Pelvic Floor Dysfunction", "خلل وظيفي قاع الحوض"], ["Myocardial Dysfunction", "خلل وظيفي عضلة القلب"], ["Coronary Dysfunction", "خلل وظيفي تاجي"], ["Carotid Dysfunction", "خلل وظيفي سباتي"], ["Cardio Failure", "قصور قلبي"], ["Pulmonary Failure", "قصور رئوي"], ["Hepatic Failure", "قصور كبدي"], ["Renal Failure", "قصور كلوي"], ["Neurologic Failure", "قصور عصبي"], ["Gastric Failure", "قصور معدي"], ["Intestinal Failure", "قصور معوي"], ["Biliary Failure", "قصور صفراوي"], ["Pancreatic Failure", "قصور بنكرياسي"], ["Thyroid Failure", "قصور درقي"], ["Adrenal Failure", "قصور كظري"], ["Vascular Failure", "قصور وعائي"], ["Arterial Failure", "قصور شرياني"], ["Venous Failure", "قصور وريدي"], ["Musculoskeletal Failure", "قصور عضلي هيكلي"], ["Dermatologic Failure", "قصور جلدي"], ["Ophthalmic Failure", "قصور عيني"], ["Otic Failure", "قصور أذني"], ["Nasal Failure", "قصور أنفي"], ["Oral Failure", "قصور فموي"], ["Pharyngeal Failure", "قصور بلعومي"], ["Laryngeal Failure", "قصور حنجري"], ["Tracheal Failure", "قصور رغامي"], ["Bronchial Failure", "قصور قصبي"], ["Pleural Failure", "قصور جنبي"], ["Pericardial Failure", "قصور تأموري"], ["Peritoneal Failure", "قصور صفاقي"], ["Uterine Failure", "قصور رحمي"], ["Ovarian Failure", "قصور مبيضي"], ["Cervical Failure", "قصور عنقي"], ["Prostatic Failure", "قصور بروستاتي"], ["Testicular Failure", "قصور خصوي"], ["Spinal Failure", "قصور شوكي"], ["Cerebral Failure", "قصور دماغي"], ["Peripheral Failure", "قصور محيطي"], ["Lymphatic Failure", "قصور لمفاوي"], ["Hematologic Failure", "قصور دموي"], ["Immunologic Failure", "قصور مناعي"], ["Endocrine Failure", "قصور غدّي"], ["Metabolic Failure", "قصور استقلابي"], ["Electrolyte Failure", "قصور شوارد"], ["Pelvic Failure", "قصور حوضي"], ["Thoracic Failure", "قصور صدري"], ["Abdominal Failure", "قصور بطني"], ["Cranial Failure", "قصور قحفي"], ["Vertebral Failure", "قصور فقري"], ["Femoral Failure", "قصور فخذي"], ["Brachial Failure", "قصور عضدي"], ["Radial Failure", "قصور كعبري"], ["Pelvic Floor Failure", "قصور قاع الحوض"], ["Myocardial Failure", "قصور عضلة القلب"], ["Coronary Failure", "قصور تاجي"], ["Carotid Failure", "قصور سباتي"], ["Cardio Ischemia", "نقص تروية قلبي"], ["Pulmonary Ischemia", "نقص تروية رئوي"], ["Hepatic Ischemia", "نقص تروية كبدي"], ["Renal Ischemia", "نقص تروية كلوي"], ["Neurologic Ischemia", "نقص تروية عصبي"], ["Gastric Ischemia", "نقص تروية معدي"], ["Intestinal Ischemia", "نقص تروية معوي"], ["Biliary Ischemia", "نقص تروية صفراوي"], ["Pancreatic Ischemia", "نقص تروية بنكرياسي"], ["Thyroid Ischemia", "نقص تروية درقي"], ["Adrenal Ischemia", "نقص تروية كظري"], ["Vascular Ischemia", "نقص تروية وعائي"], ["Arterial Ischemia", "نقص تروية شرياني"], ["Venous Ischemia", "نقص تروية وريدي"], ["Musculoskeletal Ischemia", "نقص تروية عضلي هيكلي"], ["Dermatologic Ischemia", "نقص تروية جلدي"], ["Ophthalmic Ischemia", "نقص تروية عيني"], ["Otic Ischemia", "نقص تروية أذني"], ["Nasal Ischemia", "نقص تروية أنفي"], ["Oral Ischemia", "نقص تروية فموي"], ["Pharyngeal Ischemia", "نقص تروية بلعومي"], ["Laryngeal Ischemia", "نقص تروية حنجري"], ["Tracheal Ischemia", "نقص تروية رغامي"], ["Bronchial Ischemia", "نقص تروية قصبي"], ["Pleural Ischemia", "نقص تروية جنبي"], ["Pericardial Ischemia", "نقص تروية تأموري"], ["Peritoneal Ischemia", "نقص تروية صفاقي"], ["Uterine Ischemia", "نقص تروية رحمي"], ["Ovarian Ischemia", "نقص تروية مبيضي"], ["Cervical Ischemia", "نقص تروية عنقي"], ["Prostatic Ischemia", "نقص تروية بروستاتي"], ["Testicular Ischemia", "نقص تروية خصوي"], ["Spinal Ischemia", "نقص تروية شوكي"], ["Cerebral Ischemia", "نقص تروية دماغي"], ["Peripheral Ischemia", "نقص تروية محيطي"], ["Lymphatic Ischemia", "نقص تروية لمفاوي"], ["Hematologic Ischemia", "نقص تروية دموي"], ["Immunologic Ischemia", "نقص تروية مناعي"], ["Endocrine Ischemia", "نقص تروية غدّي"], ["Metabolic Ischemia", "نقص تروية استقلابي"], ["Electrolyte Ischemia", "نقص تروية شوارد"], ["Pelvic Ischemia", "نقص تروية حوضي"], ["Thoracic Ischemia", "نقص تروية صدري"], ["Abdominal Ischemia", "نقص تروية بطني"], ["Cranial Ischemia", "نقص تروية قحفي"], ["Vertebral Ischemia", "نقص تروية فقري"], ["Femoral Ischemia", "نقص تروية فخذي"], ["Brachial Ischemia", "نقص تروية عضدي"], ["Radial Ischemia", "نقص تروية كعبري"], ["Pelvic Floor Ischemia", "نقص تروية قاع الحوض"], ["Myocardial Ischemia", "نقص تروية عضلة القلب"], ["Coronary Ischemia", "نقص تروية تاجي"], ["Carotid Ischemia", "نقص تروية سباتي"], ["Cardio Edema", "وذمة قلبي"], ["Hepatic Edema", "وذمة كبدي"], ["Renal Edema", "وذمة كلوي"], ["Neurologic Edema", "وذمة عصبي"], ["Gastric Edema", "وذمة معدي"], ["Intestinal Edema", "وذمة معوي"], ["Biliary Edema", "وذمة صفراوي"], ["Pancreatic Edema", "وذمة بنكرياسي"], ["Thyroid Edema", "وذمة درقي"], ["Adrenal Edema", "وذمة كظري"], ["Vascular Edema", "وذمة وعائي"], ["Arterial Edema", "وذمة شرياني"], ["Venous Edema", "وذمة وريدي"], ["Musculoskeletal Edema", "وذمة عضلي هيكلي"], ["Dermatologic Edema", "وذمة جلدي"], ["Ophthalmic Edema", "وذمة عيني"], ["Otic Edema", "وذمة أذني"], ["Nasal Edema", "وذمة أنفي"], ["Oral Edema", "وذمة فموي"], ["Pharyngeal Edema", "وذمة بلعومي"], ["Laryngeal Edema", "وذمة حنجري"], ["Tracheal Edema", "وذمة رغامي"], ["Bronchial Edema", "وذمة قصبي"], ["Pleural Edema", "وذمة جنبي"], ["Pericardial Edema", "وذمة تأموري"], ["Peritoneal Edema", "وذمة صفاقي"], ["Uterine Edema", "وذمة رحمي"], ["Ovarian Edema", "وذمة مبيضي"], ["Cervical Edema", "وذمة عنقي"], ["Prostatic Edema", "وذمة بروستاتي"], ["Testicular Edema", "وذمة خصوي"], ["Spinal Edema", "وذمة شوكي"], ["Cerebral Edema", "وذمة دماغي"], ["Peripheral Edema", "وذمة محيطي"], ["Lymphatic Edema", "وذمة لمفاوي"], ["Hematologic Edema", "وذمة دموي"], ["Immunologic Edema", "وذمة مناعي"], ["Endocrine Edema", "وذمة غدّي"], ["Metabolic Edema", "وذمة استقلابي"], ["Electrolyte Edema", "وذمة شوارد"], ["Pelvic Edema", "وذمة حوضي"], ["Thoracic Edema", "وذمة صدري"], ["Abdominal Edema", "وذمة بطني"], ["Cranial Edema", "وذمة قحفي"], ["Vertebral Edema", "وذمة فقري"], ["Femoral Edema", "وذمة فخذي"], ["Brachial Edema", "وذمة عضدي"], ["Radial Edema", "وذمة كعبري"], ["Pelvic Floor Edema", "وذمة قاع الحوض"], ["Myocardial Edema", "وذمة عضلة القلب"], ["Coronary Edema", "وذمة تاجي"], ["Carotid Edema", "وذمة سباتي"], ["Cardio Hemorrhage", "نزف قلبي"], ["Pulmonary Hemorrhage", "نزف رئوي"], ["Hepatic Hemorrhage", "نزف كبدي"], ["Renal Hemorrhage", "نزف كلوي"], ["Neurologic Hemorrhage", "نزف عصبي"], ["Gastric Hemorrhage", "نزف معدي"], ["Intestinal Hemorrhage", "نزف معوي"], ["Biliary Hemorrhage", "نزف صفراوي"], ["Pancreatic Hemorrhage", "نزف بنكرياسي"], ["Thyroid Hemorrhage", "نزف درقي"], ["Adrenal Hemorrhage", "نزف كظري"], ["Vascular Hemorrhage", "نزف وعائي"], ["Arterial Hemorrhage", "نزف شرياني"], ["Venous Hemorrhage", "نزف وريدي"], ["Musculoskeletal Hemorrhage", "نزف عضلي هيكلي"], ["Dermatologic Hemorrhage", "نزف جلدي"], ["Ophthalmic Hemorrhage", "نزف عيني"], ["Otic Hemorrhage", "نزف أذني"], ["Nasal Hemorrhage", "نزف أنفي"], ["Oral Hemorrhage", "نزف فموي"], ["Pharyngeal Hemorrhage", "نزف بلعومي"], ["Laryngeal Hemorrhage", "نزف حنجري"], ["Tracheal Hemorrhage", "نزف رغامي"], ["Bronchial Hemorrhage", "نزف قصبي"], ["Pleural Hemorrhage", "نزف جنبي"], ["Pericardial Hemorrhage", "نزف تأموري"], ["Peritoneal Hemorrhage", "نزف صفاقي"], ["Uterine Hemorrhage", "نزف رحمي"], ["Ovarian Hemorrhage", "نزف مبيضي"], ["Cervical Hemorrhage", "نزف عنقي"], ["Prostatic Hemorrhage", "نزف بروستاتي"], ["Testicular Hemorrhage", "نزف خصوي"], ["Spinal Hemorrhage", "نزف شوكي"], ["Cerebral Hemorrhage", "نزف دماغي"], ["Peripheral Hemorrhage", "نزف محيطي"], ["Lymphatic Hemorrhage", "نزف لمفاوي"], ["Hematologic Hemorrhage", "نزف دموي"], ["Immunologic Hemorrhage", "نزف مناعي"], ["Endocrine Hemorrhage", "نزف غدّي"], ["Metabolic Hemorrhage", "نزف استقلابي"], ["Electrolyte Hemorrhage", "نزف شوارد"], ["Pelvic Hemorrhage", "نزف حوضي"], ["Thoracic Hemorrhage", "نزف صدري"], ["Abdominal Hemorrhage", "نزف بطني"], ["Cranial Hemorrhage", "نزف قحفي"], ["Vertebral Hemorrhage", "نزف فقري"], ["Femoral Hemorrhage", "نزف فخذي"], ["Brachial Hemorrhage", "نزف عضدي"], ["Radial Hemorrhage", "نزف كعبري"], ["Pelvic Floor Hemorrhage", "نزف قاع الحوض"], ["Myocardial Hemorrhage", "نزف عضلة القلب"], ["Coronary Hemorrhage", "نزف تاجي"], ["Carotid Hemorrhage", "نزف سباتي"], ["Cardio Thrombosis", "خثار قلبي"], ["Pulmonary Thrombosis", "خثار رئوي"], ["Hepatic Thrombosis", "خثار كبدي"], ["Renal Thrombosis", "خثار كلوي"], ["Neurologic Thrombosis", "خثار عصبي"], ["Gastric Thrombosis", "خثار معدي"], ["Intestinal Thrombosis", "خثار معوي"], ["Biliary Thrombosis", "خثار صفراوي"], ["Pancreatic Thrombosis", "خثار بنكرياسي"], ["Thyroid Thrombosis", "خثار درقي"], ["Adrenal Thrombosis", "خثار كظري"], ["Vascular Thrombosis", "خثار وعائي"], ["Arterial Thrombosis", "خثار شرياني"]];
 
     let fcItems = [];
     let fcIndex = 0;
@@ -4799,19 +4843,45 @@
         }
         return Math.abs(h);
       }
+      function getStudentAccountYear() {
+        try {
+          const p = JSON.parse(localStorage.getItem('nursing_student_profile_v1') || 'null');
+          if (p && p.year && Number(p.year) >= 1 && Number(p.year) <= 4) return Number(p.year);
+        } catch {}
+        try { if (typeof state !== 'undefined' && state.selectedYear) return Number(state.selectedYear); } catch {}
+        return 1;
+      }
       function getDailyQuizPool() {
+        const stuYear = getStudentAccountYear();
         let pool = [];
         try {
-          if (typeof collectQuestionsFromSubjects === 'function' && typeof getUnlockedSubjectsForMock === 'function') {
-            pool = collectQuestionsFromSubjects(getUnlockedSubjectsForMock()).map(q => ({
+          const allSubs = (typeof state !== 'undefined' && Array.isArray(state.subjects)) ? state.subjects : [];
+          const yearSubs = allSubs.filter(s => Number(s.year) === stuYear);
+          if (typeof collectQuestionsFromSubjects === 'function' && yearSubs.length) {
+            pool = collectQuestionsFromSubjects(yearSubs).map((q, idx) => ({
+              _uid: `${q.subjectId || q.subjectName || 's'}_${(q.question || '').slice(0, 40)}_${idx}`,
               question: cleanQuestionText(q.question),
               options: q.options,
               answerIndex: (typeof q.answerIndex === 'number') ? q.answerIndex : (typeof q.correctIndex === 'number' ? q.correctIndex : 0),
-              source: `${q.subjectName || 'مادة'}${q.page ? ' — صفحة ' + q.page : ''}`
+              source: `${q.subjectName || 'مادة'} (السنة ${stuYear})${q.page ? ' — صفحة ' + q.page : ''}`
             }));
           }
         } catch {}
-        return pool.length ? pool : BUILTIN_NURSING_BANK;
+        // Deduplicate & exclude previously seen questions until pool exhausted
+        if (pool.length) {
+          const seenKey = 'nursing_daily_seen_v1_y' + stuYear;
+          let seen = [];
+          try { seen = JSON.parse(localStorage.getItem(seenKey) || '[]') || []; } catch { seen = []; }
+          const seenSet = new Set(seen);
+          let unseen = pool.filter(q => !seenSet.has(q._uid));
+          if (!unseen.length) {
+            seen = [];
+            try { localStorage.setItem(seenKey, '[]'); } catch {}
+            unseen = pool;
+          }
+          return unseen;
+        }
+        return BUILTIN_NURSING_BANK;
       }
       let extraDailyOffset = 0;
       function renderDailyQuiz() {
@@ -6470,6 +6540,32 @@
                   forceLogoutToLogin('banned');
                   return;
                 }
+                // Live instant verification badge & congratulation modal
+                try {
+                  const profRaw = localStorage.getItem('nursing_student_profile_v1');
+                  const prof = profRaw ? JSON.parse(profRaw) : {};
+                  const prevV = Boolean(prof && prof.verified);
+                  const nowV = Boolean(d.verified);
+                  if (prof && typeof prof === 'object') {
+                    prof.verified = nowV;
+                    localStorage.setItem('nursing_student_profile_v1', JSON.stringify(prof));
+                  }
+                  const vb = document.getElementById('badges-verified-banner');
+                  if (vb) vb.classList.toggle('hidden', !nowV);
+                  const seenKey = 'nursing_verified_modal_seen_at_v1';
+                  const seenAt = Number(localStorage.getItem(seenKey) || '0');
+                  const vAt = Number(d.verifiedAt || 1);
+                  if (nowV && (!prevV || vAt > seenAt)) {
+                    localStorage.setItem(seenKey, String(vAt));
+                    const nmEl = document.getElementById('account-verified-name');
+                    if (nmEl) nmEl.textContent = (prof && prof.fullName) ? prof.fullName : (d.fullName || '');
+                    document.getElementById('account-verified-modal')?.classList.remove('hidden');
+                    if (typeof showToast === 'function') showToast('🎉 مبروك! تم توثيق حسابك بالشارة الزرقاء ✓');
+                  } else if (!nowV && prevV) {
+                    localStorage.setItem(seenKey, '0');
+                    if (typeof showToast === 'function') showToast('تم إلغاء توثيق الحساب من قِبل الإدارة.');
+                  }
+                } catch {}
                 if (d.resetScoreAt) {
                   const lastReset = Number(localStorage.getItem('nursing_last_reset_score_at_v1') || 0);
                   if (Number(d.resetScoreAt) > lastReset) {
@@ -6806,40 +6902,6 @@
 
 
   <!-- Dosage & IV Drip Rate Calculator Modal -->
-  <div id="student-dosage-modal" class="hidden fixed inset-0 z-[9985] bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-md overflow-hidden max-h-[90vh] flex flex-col">
-      <div class="px-5 py-4 bg-gradient-to-l from-cyan-600 to-teal-700 text-white flex items-center justify-between shrink-0">
-        <div>
-          <h3 class="text-sm font-black">💉 حاسبة الجرعات ومعدل تقطير السيروم</h3>
-          <p class="text-[11px] text-cyan-100 font-bold">حسابات تمريضية سريعة للأطفال والبالغين</p>
-        </div>
-        <button type="button" data-close-modal="student-dosage-modal" class="p-1.5 rounded-lg hover:bg-white/20 font-black">✕</button>
-      </div>
-      <div class="p-4 space-y-4 overflow-y-auto text-xs">
-        <div class="p-3.5 rounded-2xl bg-cyan-50/70 border border-cyan-200 space-y-2.5">
-          <div class="font-black text-cyan-900">1) حاسبة جرعة الأطفال بالوزن (mg/kg/day)</div>
-          <div class="grid grid-cols-3 gap-2">
-            <div><label class="text-[10px] font-bold text-slate-600">الوزن (kg)</label><input id="dos-wt" type="number" step="0.1" placeholder="15" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 bg-white font-bold" /></div>
-            <div><label class="text-[10px] font-bold text-slate-600">mg/kg/يوم</label><input id="dos-mgkg" type="number" step="0.1" placeholder="50" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 bg-white font-bold" /></div>
-            <div><label class="text-[10px] font-bold text-slate-600">عدد الجرعات</label><input id="dos-doses" type="number" value="3" min="1" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 bg-white font-bold" /></div>
-          </div>
-          <button id="btn-calc-dosage" type="button" class="w-full py-2 rounded-xl bg-cyan-600 text-white font-black">احسب الجرعة</button>
-          <div id="dos-result" class="hidden p-2.5 rounded-xl bg-white border border-cyan-200 font-extrabold text-cyan-900 text-center"></div>
-        </div>
-        <div class="p-3.5 rounded-2xl bg-teal-50/70 border border-teal-200 space-y-2.5">
-          <div class="font-black text-teal-900">2) حاسبة معدل تقطير السيروم (gtt/min)</div>
-          <div class="grid grid-cols-3 gap-2">
-            <div><label class="text-[10px] font-bold text-slate-600">الحجم (mL)</label><input id="dos-iv-vol" type="number" placeholder="1000" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 bg-white font-bold" /></div>
-            <div><label class="text-[10px] font-bold text-slate-600">المدة (ساعة)</label><input id="dos-iv-hrs" type="number" step="0.5" placeholder="8" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 bg-white font-bold" /></div>
-            <div><label class="text-[10px] font-bold text-slate-600">عامل التقطير</label><select id="iv-drop" class="w-full px-2 py-2 rounded-xl border border-slate-300 bg-white font-bold"><option value="20">20 (ماكرو)</option><option value="15">15 (دم)</option><option value="60">60 (مايكرو)</option></select></div>
-          </div>
-          <button id="btn-calc-iv" type="button" class="w-full py-2 rounded-xl bg-teal-600 text-white font-black">احسب معدل التقطير</button>
-          <div id="dos-iv-result" class="hidden p-2.5 rounded-xl bg-white border border-teal-200 font-extrabold text-teal-900 text-center"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <!-- Last 24h Cram Review Modal -->
   <div id="student-cram-modal" class="hidden fixed inset-0 z-[9985] bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-md overflow-hidden max-h-[88vh] flex flex-col">
@@ -9663,6 +9725,509 @@
         enforceMsgCap(activeChatId);
       } catch {}
     });
+  })();
+  </script>
+
+
+  <div id="code-disabled-modal" class="hidden fixed inset-0 z-[10050] bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl border-2 border-rose-300 shadow-2xl w-full max-w-sm p-6 text-center space-y-4">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-3xl font-black">⛔</div>
+      <div class="space-y-1.5">
+        <h3 class="text-lg font-black text-rose-700">تم تعطيل الكود</h3>
+        <p class="text-xs font-bold text-slate-600 leading-relaxed">تم تعطيل كود التفعيل الخاص بك من قِبل الإدارة، ولذلك تم إخراجك إلى الواجهة الرئيسية.</p>
+      </div>
+      <a href="https://wa.me/963938666608?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%AA%D9%85%20%D8%AA%D8%B9%D8%B7%D9%8A%D9%84%20%D9%83%D9%88%D8%AF%20%D8%A7%D9%84%D8%AA%D9%81%D8%B9%D9%8A%D9%84%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B5%20%D8%A8%D9%8A%20%D9%81%D9%8A%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D9%85%D9%83%D8%AA%D8%A8%D8%AA%D9%8A%20%D9%88%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%85%D8%B9%D8%B1%D9%81%D8%A9%20%D8%A7%D9%84%D8%B3%D8%A8%D8%A8." target="_blank" rel="noopener" class="block w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition">💬 مراسلة المصمم لمعرفة السبب</a>
+      <button id="btn-close-code-disabled" type="button" class="w-full py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold">حسناً، العودة للواجهة الرئيسية</button>
+    </div>
+  </div>
+
+
+  <script id="student-v14-fixes">
+  (function(){
+    // (1 & 10) Back button returns to main screen (browser + Android Capacitor)
+    function closeTopModalOrHome() {
+      const openModals = Array.from(document.querySelectorAll('.fixed.inset-0')).filter(el => !el.classList.contains('hidden') && el.id);
+      if (openModals.length) {
+        const top = openModals[openModals.length - 1];
+        top.classList.add('hidden');
+        return true;
+      }
+      const nav = document.getElementById('student-nav-menu');
+      if (nav && !nav.classList.contains('hidden')) { nav.classList.add('hidden'); return true; }
+      const backBtn = document.getElementById('btn-back-to-subjects');
+      if (backBtn && !backBtn.classList.contains('hidden')) { backBtn.click(); return true; }
+      return false;
+    }
+    try {
+      history.pushState({ stuHome: true }, '');
+      window.addEventListener('popstate', () => {
+        if (closeTopModalOrHome()) {
+          try { history.pushState({ stuHome: true }, ''); } catch {}
+        }
+      });
+      if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App) {
+        window.Capacitor.Plugins.App.addListener('backButton', () => {
+          closeTopModalOrHome();
+        });
+      }
+    } catch {}
+
+    // Close code disabled modal
+    document.addEventListener('click', (e) => {
+      if (e.target && e.target.closest && e.target.closest('#btn-close-code-disabled')) {
+        document.getElementById('code-disabled-modal')?.classList.add('hidden');
+      }
+      // Close bookmarks menu item cleanly & open bookmarks panel
+      if (e.target && e.target.closest && e.target.closest('#btn-toggle-bookmarks')) {
+        document.getElementById('student-nav-menu')?.classList.add('hidden');
+      }
+      // (11) Pediatric weight-based dose calculator inside Nursing Calculators
+      if (e.target && e.target.closest && e.target.closest('#btn-calc-ped-dose')) {
+        const wt = parseFloat(document.getElementById('dos-wt')?.value || '0');
+        const mgkg = parseFloat(document.getElementById('dos-mgkg')?.value || '0');
+        const doses = Math.max(1, parseInt(document.getElementById('dos-doses')?.value || '1', 10));
+        const res = document.getElementById('dos-result');
+        if (!res) return;
+        if (!(wt > 0 && mgkg > 0)) {
+          res.textContent = 'يرجى إدخال وزن الطفل وقيمة mg/kg/يوم بشكل صحيح.';
+          res.classList.remove('hidden');
+          return;
+        }
+        const daily = Math.round(wt * mgkg * 10) / 10;
+        const single = Math.round((daily / doses) * 10) / 10;
+        res.textContent = `الجرعة اليومية الكلية: ${daily} mg/يوم — الجرعة الواحدة: ${single} mg (كل ${Math.round(24 / doses)} ساعة)`;
+        res.classList.remove('hidden');
+      }
+    });
+
+    // (8) Achievement unlock notification + synced into «إنجازاتي»
+    const NOTIF_BADGES_KEY = 'nursing_notified_badges_v1';
+    function checkAchievementUnlocks() {
+      let prog = {};
+      try { prog = JSON.parse(localStorage.getItem('nursing_student_progress_v1') || '{}') || {}; } catch {}
+      const solved = Number(prog.totalSolved || prog.solved || 0);
+      const correct = Number(prog.totalCorrect || prog.correct || 0);
+      const streak = Number(localStorage.getItem('nursing_correct_streak_v1') || '0');
+      const badges = [
+        { id: 'b_first', title: 'أول خطوة 🎯', ok: solved >= 1 },
+        { id: 'b_50', title: 'نشيط تمريضي 🔥', ok: solved >= 50 },
+        { id: 'b_100', title: 'بطل المراجعة 🏅', ok: correct >= 100 },
+        { id: 'b_streak10', title: 'سلسلة ذكية ⚡', ok: streak >= 10 },
+      ];
+      let notified = [];
+      try { notified = JSON.parse(localStorage.getItem(NOTIF_BADGES_KEY) || '[]') || []; } catch {}
+      const newly = [];
+      badges.forEach(b => {
+        if (b.ok && !notified.includes(b.id)) {
+          notified.push(b.id);
+          newly.push(b.title);
+        }
+      });
+      if (newly.length) {
+        try { localStorage.setItem(NOTIF_BADGES_KEY, JSON.stringify(notified)); } catch {}
+        const msg = `🎉 مبروك! أنجزت شارة جديدة: ${newly.join('، ')} — أصبحت متاحة في «إنجازاتي».`;
+        try { if (typeof showToast === 'function') showToast(msg); } catch {}
+      }
+    }
+    setInterval(checkAchievementUnlocks, 12000);
+    setTimeout(checkAchievementUnlocks, 3000);
+  })();
+  </script>
+
+
+  <div id="account-verified-modal" class="hidden fixed inset-0 z-[10060] bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl border-2 border-sky-300 shadow-2xl w-full max-w-sm p-6 text-center space-y-4">
+      <div class="w-16 h-16 mx-auto rounded-full bg-gradient-to-br from-sky-400 to-blue-600 text-white flex items-center justify-center text-3xl font-black shadow-lg ring-4 ring-sky-100">✓</div>
+      <div class="space-y-1.5">
+        <h3 class="text-lg font-black text-sky-900">🎉 تهانينا! تم توثيق حسابك</h3>
+        <p id="account-verified-name" class="text-sm font-extrabold text-sky-700"></p>
+        <p class="text-xs font-bold text-slate-600 leading-relaxed">حسابك الآن موثّق رسمياً من إدارة مكتبة الطلبة وتظهر بجانب اسمك <b>الشارة الزرقاء ✓</b> فوراً في التطبيق.</p>
+      </div>
+      <button id="btn-close-account-verified" type="button" class="w-full py-3 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold transition">رائع، شكراً!</button>
+    </div>
+  </div>
+
+
+  <script id="student-verified-modal-js">
+  document.addEventListener('click', (e) => {
+    if (e.target && e.target.closest && e.target.closest('#btn-close-account-verified')) {
+      document.getElementById('account-verified-modal')?.classList.add('hidden');
+    }
+  });
+  </script>
+
+
+  <div id="student-tasks-modal" class="hidden fixed inset-0 z-[9993] bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-4 py-3.5 bg-gradient-to-l from-teal-600 to-emerald-700 text-white flex items-center justify-between shrink-0">
+        <div>
+          <h3 class="text-sm font-black">✅ المهام الدراسية</h3>
+          <p class="text-[10px] text-teal-100 font-bold">مهامك اليومية والأسبوعية محدّثة لحظياً من الإدارة</p>
+        </div>
+        <button id="btn-close-stu-tasks" type="button" class="p-1.5 rounded-lg hover:bg-white/20 font-black">✕</button>
+      </div>
+      <div class="grid grid-cols-2 gap-1.5 p-2 bg-slate-100 border-b border-slate-200 shrink-0 text-xs font-extrabold">
+        <button type="button" data-stu-task-tab="daily" class="stu-task-tab py-2 rounded-xl bg-white text-teal-700 shadow-sm">المهام اليومية</button>
+        <button type="button" data-stu-task-tab="weekly" class="stu-task-tab py-2 rounded-xl text-slate-600">المهام الأسبوعية</button>
+      </div>
+      <div class="px-4 pt-3 pb-1 shrink-0 space-y-1">
+        <div class="flex items-center justify-between text-[11px] font-extrabold text-slate-600">
+          <span id="stu-tasks-tab-label">إنجاز المهام اليومية</span>
+          <span id="stu-tasks-progress-txt" class="text-teal-700">0/0</span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
+          <div id="stu-tasks-progress-bar" class="h-full bg-teal-600 transition-all" style="width:0%"></div>
+        </div>
+      </div>
+      <div id="stu-tasks-list" class="flex-1 overflow-y-auto p-3 space-y-2 text-xs"></div>
+    </div>
+  </div>
+
+
+  <script id="student-v15-tasks">
+  (function(){
+    const DEFAULT_TASKS = {"daily": [{"id": "d_mcq", "title": "حل 15 سؤالاً من أسئلة المواد المفعّلة", "xp": 15}, {"id": "d_rand", "title": "الإجابة عن السؤال العشوائي اليومي من سنتك", "xp": 10}, {"id": "d_sum", "title": "قراءة ملخص كتابي لمادة واحدة على الأقل", "xp": 10}, {"id": "d_fc", "title": "مراجعة 10 بطاقات تعليمية (Flashcards)", "xp": 10}, {"id": "d_dict", "title": "حفظ 10 مصطلحات من القاموس الطبي (1,000 مفردة)", "xp": 10}, {"id": "d_cases", "title": "حل 5 حالات من الحالات السريرية اليومية (دفعة 20 حالة)", "xp": 15}, {"id": "d_wrong", "title": "مراجعة الأسئلة الموجودة في بنك الأخطاء", "xp": 10}, {"id": "d_bm", "title": "مراجعة سؤال واحد على الأقل من المحفوظات", "xp": 5}, {"id": "d_notes", "title": "تدوين فكرة أو ملاحظة واحدة في ملاحظاتي الخاصة", "xp": 5}, {"id": "d_labs", "title": "مراجعة قيم مخبرية أو دواء إسعافي من القائمة", "xp": 5}], "weekly": [{"id": "w_mock", "title": "إكمال اختبار تجريبي كامل في تبويب الأدوات", "xp": 40}, {"id": "w_cquiz", "title": "إنشاء وحل اختبار سريع مخصص", "xp": 25}, {"id": "w_skills", "title": "مراجعة مهارتين من المهارات السريرية", "xp": 20}, {"id": "w_calc", "title": "التدرب على حاسبة جرعة الطفل أو الحاسبات التمريضية", "xp": 15}, {"id": "w_cram", "title": "إتمام جلسة مراجعة آخر 24 ساعة", "xp": 20}, {"id": "w_comm", "title": "المشاركة أو الاطلاع على مجتمعك الدراسي", "xp": 15}, {"id": "w_social", "title": "تشجيع زميل أو مشاركة إنجازك يدوياً في الأصدقاء", "xp": 15}, {"id": "w_chart", "title": "متابعة تقدمك الأسبوعي وتحديد مادة تحتاج تركيزاً", "xp": 10}, {"id": "w_backup", "title": "حفظ نسخة احتياطية من تقدمك عبر نسختي الاحتياطية", "xp": 10}]};
+    let tasksData = { daily: [...DEFAULT_TASKS.daily], weekly: [...DEFAULT_TASKS.weekly] };
+    let activeTab = 'daily';
+    let unsubTasks = null;
+
+    function esc(v){ return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+    function getPeriodKey(tab) {
+      const d = new Date();
+      if (tab === 'daily') return 'nursing_tasks_done_d_' + d.toISOString().slice(0, 10);
+      const start = new Date(d.getFullYear(), 0, 1);
+      const wk = Math.ceil((((d - start) / 86400000) + start.getDay() + 1) / 7);
+      return `nursing_tasks_done_w_${d.getFullYear()}_W${wk}`;
+    }
+    function getDone(tab) {
+      try { return new Set(JSON.parse(localStorage.getItem(getPeriodKey(tab)) || '[]') || []); } catch { return new Set(); }
+    }
+    function saveDone(tab, set) {
+      try { localStorage.setItem(getPeriodKey(tab), JSON.stringify(Array.from(set))); } catch {}
+    }
+    function renderTasks() {
+      const list = document.getElementById('stu-tasks-list');
+      if (!list) return;
+      const items = Array.isArray(tasksData[activeTab]) ? tasksData[activeTab] : [];
+      const done = getDone(activeTab);
+      const doneCount = items.filter(t => done.has(t.id)).length;
+      const pct = items.length ? Math.round((doneCount / items.length) * 100) : 0;
+      const lbl = document.getElementById('stu-tasks-tab-label');
+      const pTxt = document.getElementById('stu-tasks-progress-txt');
+      const pBar = document.getElementById('stu-tasks-progress-bar');
+      if (lbl) lbl.textContent = activeTab === 'daily' ? 'إنجاز المهام اليومية' : 'إنجاز المهام الأسبوعية';
+      if (pTxt) pTxt.textContent = `${doneCount}/${items.length}`;
+      if (pBar) pBar.style.width = `${pct}%`;
+
+      if (!items.length) {
+        list.innerHTML = '<div class="text-center text-slate-400 font-bold py-8">لا توجد مهام مضافة حالياً.</div>';
+        return;
+      }
+      list.innerHTML = items.map(t => {
+        const isDone = done.has(t.id);
+        return `<button type="button" data-toggle-stu-task="${esc(t.id)}" class="w-full p-3 rounded-2xl border text-right flex items-center justify-between gap-2.5 transition ${isDone ? 'bg-emerald-50 border-emerald-300 text-emerald-900' : 'bg-white border-slate-200 text-slate-800 hover:bg-slate-50'}">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-6 h-6 rounded-lg flex items-center justify-center text-xs font-black shrink-0 ${isDone ? 'bg-emerald-600 text-white' : 'bg-slate-100 border border-slate-300 text-transparent'}">✓</span>
+            <span class="font-bold leading-snug ${isDone ? 'line-through opacity-80' : ''}">${esc(t.title)}</span>
+          </div>
+          ${t.xp ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold shrink-0 ${isDone ? 'bg-emerald-200 text-emerald-900' : 'bg-amber-50 text-amber-800 border border-amber-200'}">+${Number(t.xp)} نقطة</span>` : ''}
+        </button>`;
+      }).join('');
+    }
+    function startTasksListener() {
+      if (unsubTasks || typeof firestoreDb === 'undefined' || !firestoreDb) return;
+      try {
+        unsubTasks = firestoreDb.collection('app_config').doc('tasks_config').onSnapshot((doc) => {
+          if (doc.exists) {
+            const d = doc.data() || {};
+            if (Array.isArray(d.daily)) tasksData.daily = d.daily;
+            if (Array.isArray(d.weekly)) tasksData.weekly = d.weekly;
+            renderTasks();
+          }
+        }, () => {});
+      } catch {}
+    }
+
+    document.addEventListener('click', (e) => {
+      const t = e.target;
+      if (!t || !t.closest) return;
+      if (t.closest('#btn-nav-tasks')) {
+        startTasksListener();
+        document.getElementById('student-tasks-modal')?.classList.remove('hidden');
+        renderTasks();
+      } else if (t.closest('#btn-close-stu-tasks')) {
+        document.getElementById('student-tasks-modal')?.classList.add('hidden');
+      } else if (t.closest('[data-stu-task-tab]')) {
+        activeTab = t.closest('[data-stu-task-tab]').getAttribute('data-stu-task-tab') || 'daily';
+        document.querySelectorAll('.stu-task-tab').forEach(b => {
+          const on = b.getAttribute('data-stu-task-tab') === activeTab;
+          b.className = 'stu-task-tab py-2 rounded-xl ' + (on ? 'bg-white text-teal-700 shadow-sm' : 'text-slate-600');
+        });
+        renderTasks();
+      } else if (t.closest('[data-toggle-stu-task]')) {
+        const tid = t.closest('[data-toggle-stu-task]').getAttribute('data-toggle-stu-task');
+        const done = getDone(activeTab);
+        if (done.has(tid)) done.delete(tid);
+        else done.add(tid);
+        const wasDone = !done.has(tid);
+        saveDone(activeTab, done);
+        renderTasks();
+        // (#4) Sync anonymous task completion count to Admin via app_config/tasks_stats
+        try {
+          if (typeof firestoreDb !== 'undefined' && firestoreDb && typeof firebase !== 'undefined' && firebase.firestore) {
+            const field = (activeTab === 'daily' ? 'dailyCounts.' : 'weeklyCounts.') + String(tid).replace(/[^a-zA-Z0-9_-]/g, '_');
+            firestoreDb.collection('app_config').doc('tasks_stats').set({
+              [field]: firebase.firestore.FieldValue.increment(wasDone ? -1 : 1),
+              updatedAt: Date.now()
+            }, { merge: true }).catch(() => {});
+          }
+        } catch {}
+      }
+    });
+    setTimeout(startTasksListener, 1500);
+  })();
+  </script>
+
+
+  <!-- Clinical Cases Modal (#2) -->
+  <div id="student-cases-modal" class="hidden fixed inset-0 z-[9994] bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-4 py-3.5 bg-gradient-to-l from-rose-600 to-pink-700 text-white flex items-center justify-between shrink-0">
+        <div>
+          <h3 class="text-sm font-black">🩺 الحالات السريرية السريعة</h3>
+          <p class="text-[10px] text-rose-100 font-bold">اقرأ الحالة واختر أول تدخّل تمريضي صحيح</p>
+        </div>
+        <button id="btn-close-cases" type="button" class="p-1.5 rounded-lg hover:bg-white/20 font-black">✕</button>
+      </div>
+      <div id="cases-body" class="flex-1 overflow-y-auto p-4 space-y-3 text-xs"></div>
+      <div class="p-3 bg-slate-100 border-t border-slate-200 flex items-center justify-between gap-2 shrink-0 text-xs">
+        <span id="cases-counter" class="font-extrabold text-slate-600">1 / 20</span>
+        <div class="flex items-center gap-2">
+          <button id="btn-case-prev" type="button" class="px-3 py-1.5 rounded-xl bg-white border border-slate-300 font-extrabold text-slate-700">السابقة</button>
+          <button id="btn-case-next" type="button" class="px-3 py-1.5 rounded-xl bg-rose-600 text-white font-extrabold">التالية</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Changelog Modal (#5) -->
+  <div id="student-changelog-modal" class="hidden fixed inset-0 z-[9994] bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-md max-h-[85vh] flex flex-col overflow-hidden">
+      <div class="px-4 py-3.5 bg-gradient-to-l from-sky-600 to-indigo-700 text-white flex items-center justify-between shrink-0">
+        <div>
+          <h3 class="text-sm font-black">📋 ما الجديد في مكتبتي</h3>
+          <p class="text-[10px] text-sky-100 font-bold">أحدث الميزات والتحسينات</p>
+        </div>
+        <button id="btn-close-changelog" type="button" class="p-1.5 rounded-lg hover:bg-white/20 font-black">✕</button>
+      </div>
+      <div class="flex-1 overflow-y-auto p-4 space-y-3 text-xs text-slate-700 leading-relaxed">
+        <div class="p-3 rounded-2xl bg-sky-50 border border-sky-200 space-y-1.5">
+          <div class="font-black text-sky-900">التحديث الحالي (ملء الشاشة + المهام)</div>
+          <ul class="list-disc pr-4 space-y-1 font-bold">
+            <li>وضع ملء شاشة الهاتف بالكامل 100% لجميع النوافذ.</li>
+            <li>واجهة المهام اليومية والأسبوعية المحدّثة لحظياً من الإدارة.</li>
+            <li>الحالات السريرية السريعة وسجل التحديثات.</li>
+            <li>شريط تقدّم وإتقان مباشر على بطاقات المواد.</li>
+            <li>تهنئة لحظية فورية بالشارة الزرقاء عند توثيق الحساب.</li>
+            <li>قاموس طبي يضم 1,000 مفردة طبية فريدة.</li>
+            <li>مشاركة إنجازات يدوية مع منع تشجيع النفس والتكرار.</li>
+            <li>السؤال العشوائي مرتبط بسنتك الدراسية بدون تكرار.</li>
+          </ul>
+        </div>
+        <a href="https://t.me/librarynurs" target="_blank" rel="noopener noreferrer" class="block w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-center font-extrabold">📢 متابعة قناة التلجرام للتحديثات</a>
+      </div>
+    </div>
+  </div>
+
+  <script id="student-v17-enhancements">
+  (function(){
+    const TOTAL_CASES = 10000;
+    const DAILY_BATCH = 20;
+    const TODAY_STR = new Date().toISOString().slice(0, 10);
+    const BASE_TEMPLATES = [
+      { title: 'ألم صدري حاد (اشتباه احتشاء)', vitalsFn: (s)=>`BP ${88+s%22}/${55+s%15} • HR ${108+s%28} • RR ${22+s%8} • SpO2 ${88+s%6}%`, descFn:(p)=>`${p} وصل الإسعاف بألم صدري ضاغط ينتشر للذراع اليسرى مع تعرّق غزير وغثيان.`, opts:['مراقبته ساعة بدون تدخل','وضعية نصف جالس + أكسجين + طلب ECG فوري','تمارين تنفس عميق فقط','إعطاؤه ماء دافئ'], ans:1, why:'الأولوية عند الاشتباه باحتشاء عضلة القلب هي الأكسجين ووضعية نصف جالس وتخطيط القلب الفوري (ECG).' },
+      { title: 'هبوط سكر الدم الحاد', vitalsFn: (s)=>`BP ${105+s%20}/${65+s%12} • HR ${102+s%24} • السكر ${38+s%22} mg/dL`, descFn:(p)=>`${p} مصاب بالسكري، واعٍ لكنه يعاني من رجفة، تعرّق بارد، ودوار مفاجئ.`, opts:['إعطاء أنسولين سريع','إعطاء 15 غ كربوهيدرات سريعة فموياً وإعادة الفحص بعد 15 دقيقة','تركه ينام','إيقاف السوائل'], ans:1, why:'قاعدة 15-15 لهبوط السكر عند المريض الواعي: 15 غ سكر سريع ثم إعادة القياس بعد 15 دقيقة.' },
+      { title: 'اشتباه صدمة إنتانية (Sepsis)', vitalsFn: (s)=>`Temp ${(38.6+(s%18)*0.1).toFixed(1)}°C • HR ${115+s%28} • RR ${24+s%8} • BP ${78+s%14}/${48+s%10}`, descFn:(p)=>`${p} بعد عدوى أو عملية جراحية يعاني من تشوّش ذهني وحمى عالية وهبوط ضغط.`, opts:['خافض حرارة فقط','خط وريدي واسع + زرع دم + سوائل ومضاد حيوي سريع بأمر الطبيب','تقليل السوائل','تغطيته ببطانيات ثقيلة'], ans:1, why:'علامات الإنتان تتطلب حزمة التدخل السريع: خط وريدي، زرع دم، سوائل، ومضاد حيوي فوري.' },
+      { title: 'فرط بوتاسيوم الدم', vitalsFn: (s)=>`K+ ${(5.9+(s%16)*0.1).toFixed(1)} mEq/L • HR ${46+s%16} غير منتظم`, descFn:(p)=>`${p} لديه قصور كلوي ويُظهر تخطيط القلب لديه موجات T عالية ومدببة.`, opts:['إعطاء سيروم بوتاسيوم','مراقبة القلب + إبلاغ الطبيب لتحضير كالسيوم غلوكونات وأنسولين','تأجيل الإجراء للغد','إعطاؤه عصير برتقال'], ans:1, why:'فرط البوتاسيوم مع تغيرات ECG يهدد بتوقف القلب؛ الكالسيوم يحمي القلب والأنسولين يدخل البوتاسيوم للخلايا.' },
+      { title: 'صدمة تأقية (حساسية حادة)', vitalsFn: (s)=>`BP ${74+s%16}/${42+s%12} • HR ${122+s%25} • SpO2 ${85+s%8}%`, descFn:(p)=>`${p} أُصيب بعد دواء بطفح جلدي وتورم شفاه وصفير تنفسي وصعوبة بلع.`, opts:['إكمال الدواء ببطء','إيقاف المسبب فوراً + أكسجين + تحضير الأدرينالين العضلي STAT','كمادة باردة فقط','طلب تحليل بول'], ans:1, why:'التأق يهدد الحياة فوراً؛ يُوقف المسبب ويُعطى الأدرينالين العضلي والأكسجين مباشرة.' },
+      { title: 'اشتباه سكتة دماغية حادة', vitalsFn: (s)=>`BP ${175+s%35}/${98+s%18} • ضعف طرف وثقل نطق`, descFn:(p)=>`${p} ظهرت لديه أعراض عصبية بؤرية مفاجئة خلال الساعة الأخيرة.`, opts:['إعطاؤه طعاماً للتقوية','تثبيت وقت بدء الأعراض + NPO + طلب CT دماغي إسعافي','خفض الضغط فوراً لـ 90/60','إرساله للمنزل'], ans:1, why:'الوقت حاسم في السكتة الدماغية؛ يجب منع الأكل خشية الاستنشاق وإجراء تصوير CT فوراً.' },
+      { title: 'استرواح الصدر الضاغط', vitalsFn: (s)=>`BP ${76+s%14}/${44+s%10} • SpO2 ${80+s%7}% • انحراف رغامى`, descFn:(p)=>`${p} بعد رضّ صدري بغياب أصوات تنفس بجهة واحدة وتوسع وريدي وداجي.`, opts:['رفع القدمين فقط','إبلاغ الطبيب فوراً لإجراء تخفيف ضغط بالإبرة ثم تفجير الصدر','إعطاؤه مهدئاً','انتظار أشعة لساعة'], ans:1, why:'استرواح الصدر الضاغط قاتل سريعاً ويُشخص سريرياً ويتطلب تفريغ الهواء فوراً.' },
+      { title: 'حماض كيتوني سكري (DKA)', vitalsFn: (s)=>`السكر ${390+s%160} • تنفس كوسماول • pH ${(7.08+(s%18)*0.01).toFixed(2)}`, descFn:(p)=>`${p} يعاني من غثيان، ألم بطني عميق، جفاف ورائحة أسيتون من الفم.`, opts:['إعطاء سوائل سكرية','بدء سوائل ملحية وريدية + تحضير أنسولين وريدي + مراقبة البوتاسيوم','منع السوائل','مسكن فقط'], ans:1, why:'العلاج الأساسي في DKA هو تعويض السوائل أولاً ثم الأنسولين الوريدي مع مراقبة K+ بدقة.' },
+      { title: 'نوبة ربو شديدة', vitalsFn: (s)=>`SpO2 ${84+s%8}% • RR ${28+s%10} • أزيز منتشر`, descFn:(p)=>`${p} يعاني من ضيق نفس شديد ولا يستطيع إكمال جملة كاملة.`, opts:['استلقاء مسطّح','وضعية جلوس عالٍ + أكسجين + إرذاذ موسع قصبات سريع','مهدئ منوم','إيقاف الأكسجين'], ans:1, why:'الوضعية العالية وموسع القصبات السريع والأكسجين أولوية في النوبة الربوية الحادة.' },
+      { title: 'تسمم بالباراسيتامول', vitalsFn: (s)=>`HR ${86+s%22} • BP ${112+s%20}/${70+s%12} • غثيان`, descFn:(p)=>`${p} تناول جرعة مفرطة من الباراسيتامول قبل بضع ساعات.`, opts:['إعطاء مسكن آخر','إبلاغ الطبيب وتحضير الترياق Acetylcysteine وفحص مستوى الدواء','انتظار اليرقان','شرب الحليب فقط'], ans:1, why:'أسيتيل سيستئين هو الترياق الفعّال لحماية الكبد عند التسمم بالباراسيتامول.' },
+      { title: 'تسمم بالأفيونات', vitalsFn: (s)=>`RR ${5+s%4}/دقيقة • حدقات دبوسية • نعاس عميق`, descFn:(p)=>`${p} وُجد ببطء تنفس شديد بعد جرعة عالية من مسكن أفيوني.`, opts:['إعطاؤه قهوة','فتح مجرى الهواء + تهوية + إعطاء الترياق Naloxone بأمر الطبيب','تركه ينام','مهدئ إضافي'], ans:1, why:'تثبيط التنفس هو الخطر الأول؛ التهوية ونالوكسون يعاكسان مفعول الأفيونات فوراً.' },
+      { title: 'نزف هضمي علوي', vitalsFn: (s)=>`BP ${82+s%16}/${50+s%12} • HR ${116+s%24} • قيء دموي`, descFn:(p)=>`${p} وصل بقيء دموي غزير وبراز أسود زفتي (ميلينا) وشحوب شديد.`, opts:['طعام صلب','خطان وريديان واسعان + NPO + سحب زمرة وتوافق دم','حقنة شرجية','أسبرين'], ans:1, why:'تأمين خطين وريديين واسعين وتحضير الدم ومنع الأكل والفم أولوية لإنقاذ المريض.' },
+      { title: 'احتباس بول حاد', vitalsFn: (s)=>`BP ${140+s%22}/${85+s%14} • انتفاخ فوق العانة`, descFn:(p)=>`${p} لم يتبول منذ ساعات طويلة مع ألم شديد أسفل البطن وهياج.`, opts:['مدرّ بول وريدي','تقييم المثانة وتحضير قسطرة بولية بأمر الطبيب','منع الشرب يومين','مسكن فقط'], ans:1, why:'مدرّ البول مع انسداد يزيد الانتفاخ والألم؛ التفريغ بالقسطرة هو الحل الصحيح.' },
+      { title: 'متلازمة الحيّز (Compartment)', vitalsFn: (s)=>`ألم شديد غير متناسب • شحوب وتنميل`, descFn:(p)=>`${p} بجبيرة على الطرف ويعاني من ألم متصاعد وبرودة أصابع.`, opts:['رفع الطرف فوق القلب وزيادة المسكن','إبلاغ الطبيب فوراً لفتح الجبيرة وتقييم التروية','وضع ثلج داخل الجبيرة','الانتظار للصباح'], ans:1, why:'الألم الشديد غير المتناسب وتبدل التروية ينذران بمتلازمة الحيّز التي قد تسبب نخراً سريعاً.' },
+      { title: 'تفاعل نقل الدم', vitalsFn: (s)=>`Temp ${(38.5+(s%14)*0.1).toFixed(1)}°C • قشعريرة • ألم ظهر`, descFn:(p)=>`${p} ظهرت عليه حمى وقشعريرة وضيق نفس بعد بدء نقل الدم بدقائق.`, opts:['تقليل السرعة فقط','إيقاف نقل الدم فوراً + خط ملحي مستقل + إبلاغ الطبيب وبنك الدم','إعطاء خافض وإكمال الكيس','تجاهل الأعراض'], ans:1, why:'أول خطوة عند أي اشتباه بتفاعل نقل دم هي إيقاف النقل فوراً وإبقاء الوريد بملحي مستقل.' },
+      { title: 'التهاب السحايا الحاد', vitalsFn: (s)=>`Temp ${(39.0+(s%12)*0.1).toFixed(1)}°C • صلابة نقرة`, descFn:(p)=>`${p} وصل بصداع شديد وقيء ورهاب ضوء وتيبس واضح في الرقبة.`, opts:['مسكن بغرفة مضيئة','عزل الرذاذ فوراً + تقليل الإضاءة + زرع دم ومضاد حيوي سريع','تمارين ثني الرقبة','عصير بارد'], ans:1, why:'عزل الرذاذ الفوري يحمي الطاقم والمرضى، والمضاد الحيوي السريع ينقذ الحياة.' },
+      { title: 'أزمة ارتفاع الضغط', vitalsFn: (s)=>`BP ${205+s%30}/${115+s%18} • تشوش رؤية`, descFn:(p)=>`${p} أهمل دواء الضغط ووصل بأعراض أذية أعضاء هدفية.`, opts:['خفض الضغط خلال دقيقة لـ 90/60','مراقبة قلبية مستمرة + إبلاغ الطبيب لخفض تدريجي آمن وريدياً','إرساله للمنزل','سوائل ملحية كثيرة'], ans:1, why:'الخفظ السريع المفرط قد يسبب إقفاراً دماغياً أو كلوياً؛ الخفظ يجب أن يكون تدريجياً.' },
+      { title: 'الانسداد الرئوي (PE)', vitalsFn: (s)=>`SpO2 ${83+s%8}% • HR ${118+s%24} • ألم جنبي`, descFn:(p)=>`${p} بعد جراحة طويلة أصيب بضيق نفس مفاجئ وألم حاد بالصدر.`, opts:['تدليك الساقين بقوة','وضعية نصف جالس + أكسجين + إبلاغ الطبيب فوراً للتقييم','المشي في الممر','تقليل الأكسجين'], ans:1, why:'تدليك الساق ممنوع خشية تحرير جلطة إضافية؛ الأولوية للأكسجين والتشخيص الفوري.' },
+      { title: 'انبثاق الأحشاء (Evisceration)', vitalsFn: (s)=>`BP ${98+s%18}/${62+s%12} • انفتاح الجرح`, descFn:(p)=>`${p} بعد عملية بطنية سعل بقوة فانفتح الجرح وبرز جزء من الأمعاء.`, opts:['دفع الأمعاء للداخل','تغطية بشاش معقم رطب بملحي دافئ + ثني الركبتين + إبلاغ جراحي طارئ','تركها مكشوفة','شرب ماء'], ans:1, why:'ممنوع دفع الأحشاء للداخل؛ تُحمى بشاش معقم رطب حتى يتدخل الجراح فوراً.' },
+      { title: 'تسرب دواء وريدي (Infiltration)', vitalsFn: (s)=>`انتفاخ وبرودة وشحوب موقع الكانيولا`, descFn:(p)=>`${p} أثناء التسريب الوريدي أصبح موقع القسطرة مؤلماً ومنتفخاً وبارداً.`, opts:['زيادة سرعة السيروم','إيقاف التسريب فوراً + إزالة الكانيولا + رفع الطرف وكمادة مناسبة','الضغط بقوة فوق الوريد','تركها لليوم التالي'], ans:1, why:'إيقاف التسريب وإزالة الكانيولا يمنعان أذية الأنسجة المجاورة.' }
+    ];
+    const PATIENTS = [
+      'مريض عمره 24 سنة','مريضة عمرها 28 سنة','مريض عمره 35 سنة','مريضة عمرها 39 سنة','مريض عمره 42 سنة',
+      'مريضة عمرها 46 سنة','مريض عمره 51 سنة','مريضة عمرها 55 سنة','مريض عمره 60 سنة','مريضة عمرها 63 سنة',
+      'مريض عمره 67 سنة','مريضة عمرها 71 سنة','مريض عمره 74 سنة','مريض عمره 31 سنة','مريضة عمرها 33 سنة',
+      'شاب عمره 20 سنة','شابة عمرها 22 سنة','مريض عمره 49 سنة','مريضة عمرها 58 سنة','مريض عمره 64 سنة',
+      'مريضة عمرها 44 سنة','مريض عمره 53 سنة','مريضة عمرها 69 سنة','مريض عمره 78 سنة','مريضة عمرها 27 سنة'
+    ];
+
+    let remoteCfg = { startDate: TODAY_STR, customCases: [], editedCases: {} };
+    let unsubCases = null;
+    let idx = 0;
+    let picked = null;
+
+    function esc(v){ return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+    function getLocalStartDate() {
+      const k = 'nursing_cases_start_date_v1';
+      let s = '';
+      try { s = localStorage.getItem(k) || ''; } catch {}
+      if (!s) {
+        s = TODAY_STR;
+        try { localStorage.setItem(k, s); } catch {}
+      }
+      return s;
+    }
+    function daysBetween(aStr, bStr) {
+      const a = new Date(aStr + 'T00:00:00Z').getTime();
+      const b = new Date(bStr + 'T00:00:00Z').getTime();
+      if (!isFinite(a) || !isFinite(b)) return 0;
+      return Math.max(0, Math.floor((b - a) / 86400000));
+    }
+    // Deterministic permutation of 1..10000 using LCG so NO case repeats across 500 days
+    function getCaseByGlobalIndex(posIdx) {
+      const g = ((posIdx % TOTAL_CASES) + TOTAL_CASES) % TOTAL_CASES;
+      const caseNum = ((g * 7919 + 104729) % TOTAL_CASES) + 1; // coprime permutation of 10,000
+      const cid = 'CASE-' + String(caseNum).padStart(5, '0');
+      if (remoteCfg.editedCases && remoteCfg.editedCases[cid]) {
+        return { id: cid, ...remoteCfg.editedCases[cid] };
+      }
+      const tpl = BASE_TEMPLATES[caseNum % BASE_TEMPLATES.length];
+      const pat = PATIENTS[Math.floor(caseNum / BASE_TEMPLATES.length) % PATIENTS.length];
+      const seed = (caseNum * 31) % 1000;
+      return {
+        id: cid,
+        title: `${tpl.title} (#${caseNum})`,
+        vitals: tpl.vitalsFn(seed),
+        desc: tpl.descFn(pat),
+        opts: tpl.opts,
+        ans: tpl.ans,
+        why: tpl.why
+      };
+    }
+    function getTodayBatch() {
+      const start = remoteCfg.startDate || getLocalStartDate();
+      const dayIdx = daysBetween(start, TODAY_STR) % Math.floor(TOTAL_CASES / DAILY_BATCH);
+      const offset = dayIdx * DAILY_BATCH;
+      const arr = [];
+      for (let i = 0; i < DAILY_BATCH; i++) {
+        if (i < (remoteCfg.customCases || []).length) {
+          arr.push(remoteCfg.customCases[i]);
+        } else {
+          arr.push(getCaseByGlobalIndex(offset + i));
+        }
+      }
+      const consumed = Math.min(TOTAL_CASES, (dayIdx + 1) * DAILY_BATCH);
+      const remaining = Math.max(0, TOTAL_CASES - consumed);
+      return { arr, remaining, dayNum: dayIdx + 1 };
+    }
+    function renderCase() {
+      const box = document.getElementById('cases-body');
+      const cnt = document.getElementById('cases-counter');
+      if (!box) return;
+      const { arr, remaining, dayNum } = getTodayBatch();
+      const c = arr[idx] || arr[0];
+      if (cnt) cnt.textContent = `اليوم ${dayNum} • ${idx + 1}/${DAILY_BATCH} • المتبقي: ${remaining.toLocaleString('en-US')}`;
+      box.innerHTML = `
+        <div class="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="font-black text-rose-900 text-sm">${esc(c.title)}</div>
+            <span class="px-2 py-0.5 rounded-lg bg-rose-200/70 text-rose-900 text-[10px] font-black shrink-0" dir="ltr">${esc(c.id || '')}</span>
+          </div>
+          <div class="inline-block px-2 py-0.5 rounded-lg bg-white border border-rose-200 text-[10px] font-extrabold text-rose-700" dir="ltr">${esc(c.vitals)}</div>
+          <p class="font-bold text-slate-800 leading-relaxed pt-1">${esc(c.desc)}</p>
+        </div>
+        <div class="space-y-2">
+          ${(c.opts || []).map((o, i) => {
+            let cls = 'bg-white border-slate-200 text-slate-800 hover:bg-slate-50';
+            if (picked !== null) {
+              if (i === c.ans) cls = 'bg-emerald-50 border-emerald-400 text-emerald-900';
+              else if (i === picked) cls = 'bg-rose-50 border-rose-400 text-rose-900';
+              else cls = 'bg-slate-50 border-slate-200 text-slate-400';
+            }
+            return `<button type="button" data-case-opt="${i}" class="w-full p-3 rounded-xl border text-right font-bold transition ${cls}">${esc(o)}</button>`;
+          }).join('')}
+        </div>
+        ${picked !== null ? `<div class="p-3 rounded-xl bg-teal-50 border border-teal-200 font-bold text-teal-900 leading-relaxed">💡 <b>التفسير:</b> ${esc(c.why)}</div>` : ''}
+      `;
+    }
+    function startCasesListener() {
+      if (unsubCases || typeof firestoreDb === 'undefined' || !firestoreDb) return;
+      try {
+        unsubCases = firestoreDb.collection('app_config').doc('clinical_cases_config').onSnapshot((doc) => {
+          if (doc.exists) {
+            const d = doc.data() || {};
+            if (d.startDate) remoteCfg.startDate = d.startDate;
+            if (Array.isArray(d.customCases)) remoteCfg.customCases = d.customCases;
+            if (d.editedCases && typeof d.editedCases === 'object') remoteCfg.editedCases = d.editedCases;
+            if (!document.getElementById('student-cases-modal')?.classList.contains('hidden')) renderCase();
+          }
+        }, () => {});
+      } catch {}
+    }
+
+    document.addEventListener('click', (e) => {
+      const t = e.target;
+      if (!t || !t.closest) return;
+      if (t.closest('#btn-nav-cases')) {
+        startCasesListener();
+        document.getElementById('student-nav-menu')?.classList.add('hidden');
+        document.getElementById('student-cases-modal')?.classList.remove('hidden');
+        picked = null; renderCase();
+      } else if (t.closest('#btn-close-cases')) {
+        document.getElementById('student-cases-modal')?.classList.add('hidden');
+      } else if (t.closest('#btn-case-next')) {
+        idx = (idx + 1) % DAILY_BATCH; picked = null; renderCase();
+      } else if (t.closest('#btn-case-prev')) {
+        idx = (idx - 1 + DAILY_BATCH) % DAILY_BATCH; picked = null; renderCase();
+      } else if (t.closest('[data-case-opt]')) {
+        if (picked !== null) return;
+        picked = Number(t.closest('[data-case-opt]').getAttribute('data-case-opt'));
+        renderCase();
+      } else if (t.closest('#btn-nav-changelog')) {
+        document.getElementById('student-nav-menu')?.classList.add('hidden');
+        document.getElementById('student-changelog-modal')?.classList.remove('hidden');
+      } else if (t.closest('#btn-close-changelog')) {
+        document.getElementById('student-changelog-modal')?.classList.add('hidden');
+      }
+    });
+
+    function injectSubjectProgressBars() {
+      const grid = document.getElementById('subjects-grid');
+      if (!grid) return;
+      let progMap = {};
+      try { progMap = JSON.parse(localStorage.getItem('nursing_student_progress_v1') || '{}') || {}; } catch {}
+      const subjList = (typeof state !== 'undefined' && Array.isArray(state.subjects)) ? state.subjects : [];
+      grid.querySelectorAll('[data-subject-id], button').forEach(card => {
+        if (card.querySelector('.v17-mastery-bar')) return;
+        const sid = card.getAttribute('data-subject-id');
+        if (!sid) return;
+        const sub = subjList.find(x => x.id === sid);
+        const total = sub && Array.isArray(sub.questions) ? sub.questions.length : 0;
+        if (!total) return;
+        const solved = Number((progMap[sid] && progMap[sid].solved) || 0);
+        const pct = Math.min(100, Math.round((solved / total) * 100));
+        const rem = Math.max(0, total - solved);
+        const bar = document.createElement('div');
+        bar.className = 'v17-mastery-bar mt-2 pt-2 border-t border-slate-100 space-y-1';
+        bar.innerHTML = `<div class="flex items-center justify-between text-[10px] font-extrabold text-slate-600"><span>إتقان قبل الامتحان</span><span class="${pct >= 80 ? 'text-emerald-700' : 'text-teal-700'}">${pct}% (متبقي ${rem})</span></div><div class="w-full h-1.5 rounded-full bg-slate-200 overflow-hidden"><div class="h-full ${pct >= 80 ? 'bg-emerald-500' : 'bg-teal-500'}" style="width:${pct}%"></div></div>`;
+        card.appendChild(bar);
+      });
+    }
+    setInterval(injectSubjectProgressBars, 2500);
+    setTimeout(startCasesListener, 1800);
   })();
   </script>
 
