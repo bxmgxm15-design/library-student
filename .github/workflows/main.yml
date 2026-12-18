@@ -33,7 +33,17 @@ jobs:
           if [ -f "google-services.json" ]; then
             cp google-services.json android/app/google-services.json
             echo "google-services.json copied into android/app/"
-            python3 -c "import os; bg='android/build.gradle'; t=open(bg).read(); ('com.google.gms:google-services' not in t) and open(bg,'w').write(t.replace('dependencies {', \"dependencies {\n        classpath 'com.google.gms:google-services:4.4.2'\", 1)); abg='android/app/build.gradle'; a=open(abg).read(); (\"apply plugin: 'com.google.gms.google-services'\" not in a) and open(abg,'w').write(a + \"\napply plugin: 'com.google.gms.google-services'\n\")"
+            python3 - << 'PY'
+          bg = "android/build.gradle"
+          t = open(bg, encoding="utf-8").read()
+          if "com.google.gms:google-services" not in t:
+              t = t.replace("dependencies {", "dependencies {\n        classpath 'com.google.gms:google-services:4.4.2'", 1)
+              open(bg, "w", encoding="utf-8").write(t)
+          abg = "android/app/build.gradle"
+          a = open(abg, encoding="utf-8").read()
+          if "apply plugin: 'com.google.gms.google-services'" not in a:
+              open(abg, "w", encoding="utf-8").write(a + "\napply plugin: 'com.google.gms.google-services'\n")
+          PY
           else
             echo "::warning::google-services.json not found — skipping google-services plugin."
           fi
@@ -84,15 +94,72 @@ jobs:
                   print("POST_NOTIFICATIONS added to AndroidManifest.xml")
           PY
 
-      - name: Sync Capacitor & Build Debug APK
+      - name: Bump versionCode & Configure Fixed Release Keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          RUN_NUM: ${{ github.run_number }}
+        run: |
+          python3 - << 'PY'
+          import os, re
+          p = "android/app/build.gradle"
+          txt = open(p, encoding="utf-8").read()
+          run_num = os.environ.get("RUN_NUM", "1").strip() or "1"
+          txt = re.sub(r'versionCode\s+\d+', f'versionCode {run_num}', txt, count=1)
+          txt = re.sub(r'versionName\s+"[^"]*"', f'versionName "1.0.{run_num}"', txt, count=1)
+          has_ks = bool(os.environ.get("KEYSTORE_BASE64", "").strip())
+          if has_ks:
+              signing_block = (
+                  "\n    signingConfigs {\n"
+                  "        release {\n"
+                  "            storeFile file(\"release.keystore\")\n"
+                  "            storePassword System.getenv(\"KEYSTORE_PASSWORD\")\n"
+                  "            keyAlias System.getenv(\"KEY_ALIAS\")\n"
+                  "            keyPassword System.getenv(\"KEY_PASSWORD\")\n"
+                  "        }\n"
+                  "    }\n"
+              )
+              if "signingConfigs" not in txt:
+                  txt = txt.replace("buildTypes {", signing_block + "\n    buildTypes {", 1)
+              txt = re.sub(
+                  r'(release\s*\{)',
+                  r'\1\n            signingConfig signingConfigs.release',
+                  txt,
+                  count=1
+              )
+              print(f"Configured fixed release keystore signing with versionCode={run_num}")
+          else:
+              print("::warning::KEYSTORE_BASE64 secret not set yet — building Debug APK fallback.")
+          open(p, "w", encoding="utf-8").write(txt)
+          PY
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 --decode > android/app/release.keystore
+          fi
+
+      - name: Sync Capacitor & Build APK
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           npx cap sync android
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            ./gradlew assembleRelease
+            mkdir -p ../apk_out
+            cp app/build/outputs/apk/release/app-release.apk ../apk_out/talabat-tamrid-apk.apk
+          else
+            ./gradlew assembleDebug
+            mkdir -p ../apk_out
+            cp app/build/outputs/apk/debug/app-debug.apk ../apk_out/talabat-tamrid-apk.apk
+          fi
 
       - uses: actions/upload-artifact@v4
         with:
           name: talabat-tamrid-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: apk_out/talabat-tamrid-apk.apk
           
