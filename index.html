@@ -8792,6 +8792,7 @@
   <script id="student-v13-communities">
   (function(){
     const MY_COMMS_KEY = 'nursing_my_communities_v1';
+    const MAX_COMM_MEMBERS = 10;
     let activeCommId = null;
     let activeCommUnsub = null;
     let lastMsgSentAt = 0;
@@ -8880,7 +8881,12 @@
           const d = meta.data() || {};
           document.getElementById('comm-modal-title').textContent = d.name || id;
           const cnt = Array.isArray(d.members) ? d.members.length : 1;
-          document.getElementById('comm-room-members-cnt').textContent = `${cnt} أعضاء`;
+          const maxM = Number(d.maxMembers) || MAX_COMM_MEMBERS;
+          const cntEl = document.getElementById('comm-room-members-cnt');
+          if (cntEl) {
+            cntEl.textContent = `${cnt}/${maxM} أعضاء`;
+            cntEl.className = cnt >= maxM ? 'font-extrabold text-rose-600' : 'font-bold text-slate-600';
+          }
         }
       } catch {}
 
@@ -8999,6 +9005,7 @@
             id: cid, name, desc,
             creatorId: me.devId, creatorName: me.name,
             members: [me.devId],
+            maxMembers: MAX_COMM_MEMBERS,
             createdAt: Date.now()
           });
           const list = getMyComms().filter(x => x.id !== cid);
@@ -9025,23 +9032,51 @@
         }
         try {
           const ref = firestoreDb.collection('communities').doc(cid);
-          const snap = await ref.get();
-          if (!snap.exists) {
-            if (err) { err.textContent = 'لم يُعثر على مجتمع بهذا الرمز. تأكد من الـ ID.'; err.classList.remove('hidden'); }
+          const me = getMe();
+          let joinedName = cid;
+          const result = typeof firestoreDb.runTransaction === 'function'
+            ? await firestoreDb.runTransaction(async (tx) => {
+                const snap = await tx.get(ref);
+                if (!snap.exists) return { ok: false, reason: 'not_found' };
+                const d = snap.data() || {};
+                const mems = Array.isArray(d.members) ? [...d.members] : [];
+                const maxM = Number(d.maxMembers) || MAX_COMM_MEMBERS;
+                if (!mems.includes(me.devId)) {
+                  if (mems.length >= maxM) return { ok: false, reason: 'full', maxM, count: mems.length };
+                  mems.push(me.devId);
+                  tx.update(ref, { members: mems, maxMembers: maxM });
+                }
+                return { ok: true, name: d.name || cid };
+              })
+            : await (async () => {
+                const snap = await ref.get();
+                if (!snap.exists) return { ok: false, reason: 'not_found' };
+                const d = snap.data() || {};
+                const mems = Array.isArray(d.members) ? [...d.members] : [];
+                const maxM = Number(d.maxMembers) || MAX_COMM_MEMBERS;
+                if (!mems.includes(me.devId)) {
+                  if (mems.length >= maxM) return { ok: false, reason: 'full', maxM, count: mems.length };
+                  mems.push(me.devId);
+                  await ref.update({ members: mems, maxMembers: maxM });
+                }
+                return { ok: true, name: d.name || cid };
+              })();
+
+          if (!result.ok) {
+            if (err) {
+              err.textContent = result.reason === 'full'
+                ? `عذراً، هذا المجتمع مكتمل (${result.count}/${result.maxM} أعضاء). الحد الأقصى هو ${result.maxM} أفراد.`
+                : 'لم يُعثر على مجتمع بهذا الرمز. تأكد من الـ ID.';
+              err.classList.remove('hidden');
+            }
             return;
           }
-          const d = snap.data() || {};
-          const me = getMe();
-          const mems = Array.isArray(d.members) ? [...d.members] : [];
-          if (!mems.includes(me.devId)) {
-            mems.push(me.devId);
-            await ref.update({ members: mems });
-          }
+          joinedName = result.name || cid;
           const list = getMyComms().filter(x => x.id !== cid);
-          list.unshift({ id: cid, name: d.name || cid });
+          list.unshift({ id: cid, name: joinedName });
           saveMyComms(list);
           document.getElementById('comm-join-id').value = '';
-          if (typeof showToast === 'function') showToast(`تم انضمامك إلى «${d.name || cid}» ✓`);
+          if (typeof showToast === 'function') showToast(`تم انضمامك إلى «${joinedName}» ✓`);
           openCommunityRoom(cid);
         } catch {
           if (err) { err.textContent = 'تعذر الانضمام، تحقق من الاتصال وقواعد Firestore.'; err.classList.remove('hidden'); }
