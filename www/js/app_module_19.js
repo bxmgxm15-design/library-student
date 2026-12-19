@@ -90,43 +90,84 @@
     }
 
     async function loadStudentsDirectory(force) {
-      if (!force && Date.now() - profilesLoadedAt < 20000 && window.__v23StudentsCache.length) return window.__v23StudentsCache;
+      if (!force && Date.now() - profilesLoadedAt < 15000 && window.__v23StudentsCache.length) return window.__v23StudentsCache;
       if (typeof firestoreDb === 'undefined' || !firestoreDb) return window.__v23StudentsCache;
+
+      const blockedIds = new Set();
+      const blockedNames = new Set();
       const byDev = new Map();
+
+      const markBlocked = (devId, d) => {
+        if (devId) blockedIds.add(String(devId));
+        if (d) {
+          if (d.deviceId) blockedIds.add(String(d.deviceId));
+          const nm = normAr(d.fullName || d.name || '');
+          if (nm) blockedNames.add(nm);
+        }
+      };
+
+      const isInactiveDoc = (d) => {
+        if (!d) return false;
+        return Boolean(
+          d.banned === true ||
+          d.deleted === true ||
+          d.disabled === true ||
+          d.archivedByAdmin === true ||
+          d.isDeleted === true ||
+          d.status === 'banned' ||
+          d.status === 'deleted'
+        );
+      };
+
+      const now = Date.now();
       const ingest = (devId, d) => {
         if (!devId || !d) return;
+        const idStr = String(devId);
+        if (isInactiveDoc(d)) { markBlocked(idStr, d); byDev.delete(idStr); return; }
         const fullName = String(d.fullName || d.name || d.authorName || '').trim();
         if (!fullName) return;
-        const prev = byDev.get(devId) || {};
-        const sid = String(d.studentId || prev.studentId || generateStudentId(devId));
+        const prev = byDev.get(idStr) || {};
+        const sid = String(d.studentId || prev.studentId || generateStudentId(idStr));
         const verified = !!(d.verified || prev.verified);
-        window.__v23VerifiedByDev[devId] = verified;
+        const lastSeen = Math.max(Number(d.lastSeen || 0), Number(prev.lastSeen || 0));
+        const isOnlineFlag = (d.isOnline === true) || (prev.isOnlineFlag === true && d.isOnline !== false);
+        const online = !!isOnlineFlag && (now - lastSeen) < 5 * 60 * 1000;
+        window.__v23VerifiedByDev[idStr] = verified;
         window.__v23VerifiedByName[normAr(fullName)] = verified;
         window.__v23VerifiedByName[fullName.toLowerCase()] = verified;
-        byDev.set(devId, {
-          devId,
+        byDev.set(idStr, {
+          devId: idStr,
           fullName,
           studentId: sid,
           year: d.year || prev.year || '',
           verified,
           avatarEmoji: d.avatarEmoji || prev.avatarEmoji || '',
-          avatarPhoto: d.avatarPhoto || prev.avatarPhoto || ''
+          avatarPhoto: d.avatarPhoto || prev.avatarPhoto || '',
+          lastSeen,
+          isOnlineFlag,
+          online
         });
       };
 
-      // 1) Primary: public_profiles (privacy-safe, readable by all students, contains avatars!)
+      // 0) Fetch deleted_accounts FIRST so deleted users are strictly hidden
+      try {
+        const delSnap = await firestoreDb.collection('deleted_accounts').limit(500).get();
+        delSnap.forEach((doc) => markBlocked(doc.id, doc.data() || {}));
+      } catch {}
+
+      // 1) Primary: public_profiles (privacy-safe, readable by all students, contains avatars & presence)
       try {
         const snap = await firestoreDb.collection('public_profiles').limit(400).get();
         snap.forEach((doc) => ingest(doc.id, doc.data()));
       } catch {}
 
-      // 2) Fallback/enrich: student_profiles (if rules allow)
+      // 2) Enrich & check banned/disabled flags from student_profiles
       try {
         const snap = await firestoreDb.collection('student_profiles').limit(400).get();
         snap.forEach((doc) => ingest(doc.id, doc.data()));
       } catch {}
 
-      // 3) Fallback/enrich: weekly_leaderboard & social_posts & rank_hall_of_fame (always readable!)
+      // 3) Fallback/enrich: weekly_leaderboard & rank_hall_of_fame & social_posts
       for (const coll of ['weekly_leaderboard', 'rank_hall_of_fame']) {
         try {
           const snap = await firestoreDb.collection(coll).limit(200).get();
@@ -141,12 +182,17 @@
         snap.forEach((doc) => {
           const d = doc.data() || {};
           if (d.deviceId && (d.authorName || d.fullName)) {
-            ingest(d.deviceId, { fullName: d.authorName || d.fullName, year: d.year, verified: d.verified, studentId: d.studentId, avatarEmoji: d.avatarEmoji, avatarPhoto: d.avatarPhoto });
+            ingest(d.deviceId, { fullName: d.authorName || d.fullName, year: d.year, verified: d.verified, studentId: d.studentId, avatarEmoji: d.avatarEmoji, avatarPhoto: d.avatarPhoto, isOnline: d.isOnline, lastSeen: d.lastSeen });
           }
         });
       } catch {}
 
-      const rows = Array.from(byDev.values());
+      // Strictly filter out any deleted or banned account
+      const rows = Array.from(byDev.values()).filter(r => {
+        if (blockedIds.has(r.devId)) return false;
+        if (blockedNames.has(normAr(r.fullName)) && blockedIds.size > 0 && !byDev.get(r.devId)?.online) return false;
+        return true;
+      });
       window.__v23StudentsCache = rows;
       profilesLoadedAt = Date.now();
       decorateVerifiedBadges();
@@ -337,9 +383,12 @@
       }
       resBox.innerHTML = matches.map(m => {
         const isFol = following.has(m.devId);
-        const avHtml = m.avatarPhoto
-          ? `<img src="${esc(m.avatarPhoto)}" alt="" class="w-9 h-9 rounded-full object-cover border border-sky-200 shrink-0" />`
-          : `<div class="w-9 h-9 rounded-full bg-gradient-to-br from-teal-500 to-sky-600 text-white font-black text-sm flex items-center justify-center shrink-0">${esc(m.avatarEmoji || (m.fullName.charAt(0) || 'م'))}</div>`;
+        const dotColor = m.online ? '#10b981' : '#ef4444';
+        const dotLabel = m.online ? 'متصل' : 'غير متصل';
+        const dotHtml = `<span title="${dotLabel}" aria-label="${dotLabel}" style="position:absolute;bottom:-1px;left:-1px;width:11px;height:11px;border-radius:9999px;background:${dotColor};border:2px solid #ffffff;box-shadow:0 0 6px ${dotColor};"></span>`;
+        const avHtml = `<div style="position:relative;flex-shrink:0;">` + (m.avatarPhoto
+          ? `<img src="${esc(m.avatarPhoto)}" alt="" class="w-9 h-9 rounded-full object-cover border border-sky-200" />`
+          : `<div class="w-9 h-9 rounded-full bg-gradient-to-br from-teal-500 to-sky-600 text-white font-black text-sm flex items-center justify-center">${esc(m.avatarEmoji || (m.fullName.charAt(0) || 'م'))}</div>`) + dotHtml + `</div>`;
         return `<div class="p-2 rounded-xl bg-white border border-sky-200 flex items-center justify-between gap-2">
           <div class="flex items-center gap-2 min-w-0">
             ${avHtml}
