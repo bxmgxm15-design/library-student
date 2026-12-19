@@ -1,4 +1,5 @@
-(function(){
+
+  (function(){
     const DESIGNER_WA = 'https://wa.me/963938666608';
     const ONE_YEAR_MS = 30 * 24 * 60 * 60 * 1000; // 30 days (once per month)
     const BADGE_SVG = `<span class="v23-verified-badge" title="حساب موثّق"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#0284c7"/><path d="M8 12.4l2.7 2.7 5.3-5.7" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`;
@@ -493,3 +494,4 @@
       injectFriendSearchUI();
     }, 1800);
   })();
+  

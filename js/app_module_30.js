@@ -1,4 +1,5 @@
-(function(){
+
+  (function(){
     function setYearBg(yr) {
       const vc = document.getElementById('view-courses');
       if (!vc) return;
@@ -50,3 +51,4 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
     else init();
   })();
+  

@@ -1,4 +1,5 @@
-(function fixOrderBugClicksStudent() {
+
+  (function fixOrderBugClicksStudent() {
     document.addEventListener('click', (e) => {
       const t = e.target;
       if (!t || !t.closest) return;
@@ -30,3 +31,4 @@
       }
     });
   })();
+  

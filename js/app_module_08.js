@@ -1,4 +1,5 @@
-(function(){
+
+  (function(){
     // 1) Smart Offline Cache for Subjects (auto-save when online, auto-restore notice)
     const OFFLINE_CACHE_KEY = 'nursing_offline_subjects_v1';
     window.saveOfflineSubjectsCache = function(subs) {
@@ -199,3 +200,4 @@
       }
     }, 1500);
   })();
+  

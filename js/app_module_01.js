@@ -1,4 +1,5 @@
-const FIREBASE_CONFIG = {
+
+    const FIREBASE_CONFIG = {
       apiKey: "AIzaSyBIixgiK8cTSI1ltI6VrrM5nLcJIdno-nM",
       authDomain: "nurs-study.firebaseapp.com",
       projectId: "nurs-study",
@@ -4439,3 +4440,5 @@ const FIREBASE_CONFIG = {
         if (p) syncProfileToFirestore(p);
       }, 900);
     })();
+
+  

@@ -1,4 +1,5 @@
-(function(){
+
+  (function(){
     // (1 & 10) Back button returns to main screen (browser + Android Capacitor)
     function closeTopModalOrHome() {
       const openModals = Array.from(document.querySelectorAll('.fixed.inset-0')).filter(el => !el.classList.contains('hidden') && el.id);
@@ -87,3 +88,4 @@
     setInterval(checkAchievementUnlocks, 12000);
     setTimeout(checkAchievementUnlocks, 3000);
   })();
+  

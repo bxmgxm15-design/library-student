@@ -1,4 +1,5 @@
-(function () {
+
+  (function () {
     function escapeHtml(str) {
       return String(str == null ? '' : str)
         .replace(/&/g, '&amp;')
@@ -193,3 +194,4 @@
       }
     });
   })();
+  

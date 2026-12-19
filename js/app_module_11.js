@@ -1,4 +1,5 @@
-(function(){
+
+  (function(){
     // 1) Font Scale (A- / A+)
     const FONT_KEY = 'nursing_font_scale_v1';
     function applyFontScale(pct) {
@@ -201,3 +202,4 @@
       }
     });
   })();
+  

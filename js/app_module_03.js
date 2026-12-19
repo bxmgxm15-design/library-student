@@ -1,4 +1,5 @@
-(function initStudentAccountSwitchAndDeletion() {
+
+  (function initStudentAccountSwitchAndDeletion() {
     const SAVED_KEY = 'nursing_saved_accounts_v1';
     const PROF_KEY = 'nursing_student_profile_v1';
     const PEER_NAME_KEY = 'nursing_peer_display_name_v1';
@@ -186,3 +187,4 @@
       }
     });
   })();
+  

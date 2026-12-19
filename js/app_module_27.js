@@ -1,4 +1,5 @@
-(function(){
+
+  (function(){
     const MAX_MSGS = 30;
     const DIR_CACHE_TTL = 45000;
     let dirCache = { ts: 0, rows: [] };
@@ -456,3 +457,4 @@
       }
     });
   })();
+  

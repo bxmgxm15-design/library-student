@@ -1,4 +1,5 @@
-(function initStudentEnhancementsV3() {
+
+  (function initStudentEnhancementsV3() {
     const DARK_KEY = 'nursing_dark_mode_v1';
     const NOTES_KEY = 'nursing_subject_notes_v1';
     const DAILY_KEY = 'nursing_daily_stats_v1';
@@ -368,3 +369,4 @@
       }
     });
   })();
+  

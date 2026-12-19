@@ -1,4 +1,5 @@
-(function(){
+
+  (function(){
     function showToast(msg) {
       const el = document.getElementById('v260-instant-toast');
       if (!el) return;
@@ -153,3 +154,4 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
     else init();
   })();
+  

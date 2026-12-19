@@ -1,4 +1,5 @@
-(function(){
+
+  (function(){
     const ACT_KEY = 'nursing_task_verified_act_v1';
 
     function dayKey() {
@@ -296,3 +297,4 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
     else init();
   })();
+  

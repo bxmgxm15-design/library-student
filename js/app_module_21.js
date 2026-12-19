@@ -1,4 +1,5 @@
-(function(){
+
+  (function(){
     const THEME_KEY  = 'nursing_accent_theme_v1';
     const FRAME_KEY  = 'nursing_avatar_frame_v1';
     const ACT_KEY    = 'nursing_activity_log_v1';
@@ -463,3 +464,4 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
     else init();
   })();
+  
