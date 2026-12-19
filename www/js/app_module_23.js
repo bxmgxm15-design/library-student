@@ -1,4 +1,5 @@
-(function(){
+
+  (function(){
     const EMOJI_KEY = 'nursing_avatar_emoji_v1';
     const PHOTO_KEY = 'nursing_avatar_photo_v1';
 
@@ -156,3 +157,4 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
     else init();
   })();
+  

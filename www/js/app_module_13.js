@@ -1,4 +1,5 @@
-(function(){
+
+  (function(){
     const MY_COMMS_KEY = 'nursing_my_communities_v1';
     const MAX_COMM_MEMBERS = 10;
     let activeCommId = null;
@@ -331,3 +332,4 @@
       }
     });
   })();
+  

@@ -1,4 +1,5 @@
-(function(){
+
+  (function(){
     const DQ_CFG_KEY = 'nursing_dq_override_v1';
     const DQ_ANS_KEY = 'nursing_daily_q_ans_v1';
     let homeTaskTab = 'daily';
@@ -240,3 +241,4 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
     else init();
   })();
+  

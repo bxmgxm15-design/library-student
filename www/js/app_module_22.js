@@ -1,4 +1,5 @@
-(function(){
+
+  (function(){
     const SFX_KEY = 'nursing_sfx_enabled_v1';
     let audioCtx = null;
     let correctStreak = 0;
@@ -161,3 +162,4 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
     else init();
   })();
+  

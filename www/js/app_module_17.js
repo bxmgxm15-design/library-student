@@ -1,4 +1,5 @@
-(function(){
+
+  (function(){
     const TOTAL_CASES = 10000;
     const DAILY_BATCH = 20;
     const TODAY_STR = new Date().toISOString().slice(0, 10);
@@ -187,3 +188,4 @@
     setInterval(injectSubjectProgressBars, 2500);
     setTimeout(startCasesListener, 1800);
   })();
+  

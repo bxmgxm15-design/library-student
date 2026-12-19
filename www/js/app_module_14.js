@@ -1,4 +1,5 @@
-(function () {
+
+  (function () {
     const MAX_CHAT_MSGS = 30;
     const MAX_POSTS = 40;
     const COOLDOWN_MS = 2000;
@@ -461,3 +462,4 @@
       } catch {}
     });
   })();
+  

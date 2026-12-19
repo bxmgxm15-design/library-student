@@ -1,4 +1,5 @@
-(function initStudentEnhancementsV6() {
+
+  (function initStudentEnhancementsV6() {
     // 1. Strict ONLINE-ONLY Audio Reader (TTS) guard
     function syncTtsOnlineState() {
       const online = navigator.onLine !== false;
@@ -156,3 +157,4 @@
       reader.readAsText(file);
     });
   })();
+  

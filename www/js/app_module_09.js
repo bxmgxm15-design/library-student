@@ -1,4 +1,5 @@
-(function(){
+
+  (function(){
     const APP_CURRENT_VERSION = '1.0.0';
     window.APP_CURRENT_VERSION = APP_CURRENT_VERSION;
     function parseVer(v) {
@@ -60,3 +61,4 @@
       } catch {}
     }, 2500);
   })();
+  

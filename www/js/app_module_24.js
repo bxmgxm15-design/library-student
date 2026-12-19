@@ -1,4 +1,5 @@
-(function(){
+
+  (function(){
     const DQ_ANS_KEY = 'nursing_daily_q_ans_v1';
     const DAILY_QUESTIONS = [
       { q: 'ما هو المعدل الطبيعي للتنفس عند البالغ السليم في حالة الراحة؟', opts: ['8–10 أنفاس/دقيقة', '12–20 نفساً/دقيقة', '24–30 نفساً/دقيقة', '32–40 نفساً/دقيقة'], ans: 1, why: 'معدل التنفس الطبيعي للبالغ هو 12–20 نفساً/دقيقة، وارتفاعه أول علامة مبكرة على التدهور السريري.' },
@@ -252,3 +253,4 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
     else init();
   })();
+  

@@ -1,4 +1,5 @@
-(function(){
+
+  (function(){
     // =========================================================================
     // A. BOOKMARK (الشلرة / الشارة المرجعية) FOR EVERY QUESTION
     // =========================================================================
@@ -312,34 +313,33 @@
       if (ov) ov.classList.remove('hidden');
     }
 
-    async function triggerAutoBan(reason) {
-      try {
-        if (localStorage.getItem(BAN_KEY) === '1') { showBanScreen(reason); return; }
-        localStorage.setItem(BAN_KEY, '1');
-      } catch {}
+    async function reportSuspiciousActivity(reason) {
       const me = getMyInfo();
-      showBanScreen(`تم حظر الحساب تلقائياً بسبب: ${reason}. تم إرسال إشعار للإدارة لمراجعة الحساب.`);
+      const flagTsKey = 'nursing_susp_last_report_v1';
+      try {
+        const lastTs = Number(localStorage.getItem(flagTsKey) || 0) || 0;
+        if (Date.now() - lastTs < 10 * 60 * 1000) return; // throttle: max 1 report / 10 min
+        localStorage.setItem(flagTsKey, String(Date.now()));
+      } catch {}
+      // NOTE: Auto-ban is DISABLED. Flag only for manual Admin review inside "الحسابات المشبوهة".
       try {
         if (typeof firestoreDb !== 'undefined' && firestoreDb) {
           const alertPayload = {
-            type: 'auto_ban',
+            type: 'suspicious_review',
             studentName: me.fullName,
             studentId: me.studentId,
             deviceId: me.devId,
             reason: reason,
-            message: `قام النظام بحظر حساب الطالب (${me.fullName}) بسبب نشاط مشبوه`,
+            message: `تم رصد نشاط مشبوه في حساب الطالب (${me.fullName}) للمراجعة الإدارية`,
             status: 'unread',
             createdAt: Date.now()
           };
           await firestoreDb.collection('security_alerts').add(alertPayload);
           if (me.devId) {
             await firestoreDb.collection('student_profiles').doc(me.devId).set({
-              banned: true,
-              banReason: reason,
-              bannedAt: Date.now()
-            }, { merge: true }).catch(() => {});
-            await firestoreDb.collection('public_profiles').doc(me.devId).set({
-              banned: true
+              flaggedSuspicious: true,
+              suspiciousReason: reason,
+              suspiciousAt: Date.now()
             }, { merge: true }).catch(() => {});
           }
         }
@@ -350,14 +350,17 @@
       try {
         const cur = (Number(localStorage.getItem(SEC_KEY) || 0) || 0) + points;
         localStorage.setItem(SEC_KEY, String(cur));
-        if (cur >= 100) triggerAutoBan(reason);
+        if (cur >= 100) {
+          localStorage.setItem(SEC_KEY, '0');
+          reportSuspiciousActivity(reason);
+        }
       } catch {}
     }
 
     // Check existing ban status on startup & live push from Admin
     function initSecurityGuard() {
       try {
-        if (localStorage.getItem(BAN_KEY) === '1') showBanScreen('حسابك مقيّد بسبب نشاط مشبوه.');
+        if (localStorage.getItem(BAN_KEY) === '1') showBanScreen('تم حظر هذا الحساب من قِبل الإدارة.');
       } catch {}
       const me = getMyInfo();
       if (me.devId && typeof firestoreDb !== 'undefined' && firestoreDb) {
@@ -367,7 +370,7 @@
             const d = snap.data() || {};
             if (d.banned === true) {
               try { localStorage.setItem(BAN_KEY, '1'); } catch {}
-              showBanScreen(d.banReason || 'تم حظر هذا الحساب من قِبل الإدارة أو نظام الحماية.');
+              showBanScreen(d.banReason || 'تم حظر هذا الحساب من قِبل الإدارة.');
             } else if (d.banned === false) {
               try { localStorage.removeItem(BAN_KEY); localStorage.setItem(SEC_KEY, '0'); } catch {}
               document.getElementById('v264-ban-overlay')?.classList.add('hidden');
@@ -473,3 +476,4 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
     else boot();
   })();
+  

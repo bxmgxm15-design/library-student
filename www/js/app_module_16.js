@@ -1,4 +1,5 @@
-(function(){
+
+  (function(){
 
     const TOTAL_DAILY_BANK = 1000;
     const TOTAL_WEEKLY_BANK = 1000;
@@ -243,3 +244,4 @@
     });
     setTimeout(startTasksListener, 1500);
   })();
+  
