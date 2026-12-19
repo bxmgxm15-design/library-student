@@ -1,6 +1,6 @@
 (function(){
     // عند إصدار نسخة جديدة من التطبيق، غيّر هذا الرقم ليظهر المودال تلقائياً فوراً مرة واحدة عند كل مستخدم
-    const APP_RELEASE_VERSION = '2.5.6';
+    const APP_RELEASE_VERSION = '2.6.1';
     const SEEN_KEY = 'nursing_seen_version_v1';
 
     function markSeen() {

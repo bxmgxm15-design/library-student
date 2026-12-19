@@ -57,6 +57,8 @@
         year: getMyYear(),
         avatarEmoji: (() => { try { return localStorage.getItem(EMOJI_KEY) || ''; } catch { return ''; } })(),
         avatarPhoto: (() => { try { return localStorage.getItem(PHOTO_KEY) || ''; } catch { return ''; } })(),
+        isOnline: document.visibilityState !== 'hidden',
+        lastSeen: Date.now(),
         updatedAt: Date.now()
       };
       try {
@@ -119,12 +121,34 @@
         try { localStorage.removeItem(PHOTO_KEY); localStorage.removeItem(EMOJI_KEY); } catch {}
         renderMyAvatarEverywhere();
         syncPublicProfile();
+        return;
+      }
+      if (t.closest('#btn-v257-save-profile-look')) {
+        // Save ONLY visual profile customizations (avatar, emoji, frame, theme) — NEVER touches the 1-year account lock!
+        renderMyAvatarEverywhere();
+        syncPublicProfile();
+        const msg = document.getElementById('v257-save-look-msg');
+        if (msg) {
+          msg.textContent = 'تم حفظ تعديلات البروفايل بنجاح ومزامنتها ✅';
+          msg.classList.remove('hidden');
+          setTimeout(() => msg.classList.add('hidden'), 2600);
+        }
+        if (typeof window.v25FireConfetti === 'function') window.v25FireConfetti();
+        if (typeof window.v25Sfx === 'function') setTimeout(() => window.v25Sfx('complete'), 0);
       }
     });
 
     function init() {
       renderMyAvatarEverywhere();
-      setTimeout(syncPublicProfile, 2800);
+      setTimeout(syncPublicProfile, 2200);
+      setInterval(() => { if (document.visibilityState === 'visible') syncPublicProfile(); }, 90 * 1000);
+      const setOfflinePub = () => {
+        const dId = getMyDevId(); if (!dId) return;
+        try { if (typeof firestoreDb !== 'undefined' && firestoreDb) firestoreDb.collection('public_profiles').doc(dId).set({ isOnline: false, lastSeen: Date.now() }, { merge: true }).catch(() => {}); } catch {}
+      };
+      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') setOfflinePub(); else syncPublicProfile(); });
+      window.addEventListener('pagehide', setOfflinePub);
+      window.addEventListener('beforeunload', setOfflinePub);
       if (window.lucide && typeof window.lucide.createIcons === 'function') {
         try { window.lucide.createIcons(); } catch {}
       }
