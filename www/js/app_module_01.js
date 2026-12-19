@@ -758,7 +758,7 @@ const FIREBASE_CONFIG = {
     function renderYearsBar() {
       const container = document.getElementById('years-tabs');
       const years = [
-        { num: 1, label: '🌱 السنة الأولى (سنافر)' },
+        { num: 1, label: '🌱 <svg class="inline-block w-6 h-6 shrink-0 align-middle" viewBox="0 0 64 64" aria-label="رمز السنة الأولى"><path d="M18 30 C16 14, 30 6, 40 10 C48 13, 47 22, 46 30 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2.2"/><path d="M36 9 C44 8, 50 14, 46 21 C41 18, 37 14, 36 9 Z" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.6"/><circle cx="32" cy="39" r="16" fill="#38bdf8" stroke="#0284c7" stroke-width="2.2"/><ellipse cx="26" cy="36" rx="3.2" ry="4.2" fill="#ffffff"/><ellipse cx="38" cy="36" rx="3.2" ry="4.2" fill="#ffffff"/><circle cx="26.5" cy="37" r="1.7" fill="#0f172a"/><circle cx="37.5" cy="37" r="1.7" fill="#0f172a"/><circle cx="32" cy="42" r="3.6" fill="#0ea5e9" stroke="#0284c7" stroke-width="1.5"/><path d="M25 47 Q32 52 39 47" fill="none" stroke="#0c4a6e" stroke-width="2.2" stroke-linecap="round"/></svg> السنة الأولى' },
         { num: 2, label: '🩺 السنة الثانية' },
         { num: 3, label: '💉 السنة الثالثة' },
         { num: 4, label: '🎓 السنة الرابعة' }
