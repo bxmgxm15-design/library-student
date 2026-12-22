@@ -1486,7 +1486,6 @@
     // Designer section removed in v6.6.3
     document.getElementById('btn-sem-1')?.addEventListener('click', () => { state.selectedSemester = 1; state.selectedSubjectId = null; renderCoursesView(); });
     document.getElementById('btn-sem-2')?.addEventListener('click', () => { state.selectedSemester = 2; state.selectedSubjectId = null; renderCoursesView(); });
-    document.getElementById('btn-sem-exams')?.addEventListener('click', () => { state.selectedSemester = 'exams'; state.selectedSubjectId = null; renderCoursesView(); });
     document.getElementById('btn-clear-chat')?.addEventListener('click', () => { if (!state.selectedSubjectId) return; state.chatHistory[state.selectedSubjectId] = []; saveState(); renderChatMessages(state.selectedSubjectId); showToast('تم مسح المحادثة'); });
     document.getElementById('btn-sec-theoretical')?.addEventListener('click', () => { state.selectedSection = 'theoretical'; state.selectedSubjectId = null; renderCoursesView(); });
     document.getElementById('btn-sec-practical')?.addEventListener('click', () => { state.selectedSection = 'practical'; state.selectedSubjectId = null; renderCoursesView(); });
