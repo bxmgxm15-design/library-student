@@ -13,7 +13,7 @@ firebase.initializeApp({
 const messaging = firebase.messaging();
 
 messaging.onBackgroundMessage((payload) => {
-  const title = payload.notification?.title || 'مكتبتي';
+  const title = payload.notification?.title || 'طلبة كلية التمريض';
   const options = {
     body: payload.notification?.body || 'لديك تحديث جديد في التطبيق',
     icon: './icon.png',
