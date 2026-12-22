@@ -133,14 +133,28 @@
         return;
       }
       if (t.closest('#v600-dn-calc')) {
-        const w = Number(document.getElementById('v600-dn-wt')?.value||0), m = Number(document.getElementById('v600-dn-drug')?.value||4.4);
-        document.getElementById('v600-dn-res').textContent = w>0 ? `الجرعة القصوى: ${(w*m).toFixed(1)} mg` : 'أدخل وزناً صحيحاً';
+        const w = _pNum('v600-dn-wt');
+        const sel = document.getElementById('v600-dn-drug');
+        const m = parseFloat(sel?.value || '4.4') || 4.4;
+        const optTxt = (sel?.options?.[sel.selectedIndex]?.text || '');
+        const out = document.getElementById('v600-dn-res');
+        if (!out) return;
+        if (!(w > 0)) { out.textContent = 'أدخل وزناً صحيحاً أكبر من 0 كغ'; return; }
+        const isArti = /أرتيكائين|articaine/i.test(optTxt);
+        const maxCeil = isArti ? 500 : (m >= 7 ? 500 : 300);
+        const maxMg = Math.min(w * m, maxCeil);
+        const mgPerCart = isArti ? 72 : 36; // Articaine 4% (72mg/1.8mL), Lidocaine 2% (36mg/1.8mL)
+        const maxCart = Math.floor((maxMg / mgPerCart) * 10) / 10;
+        out.textContent = `الجرعة القصوى: ${maxMg.toFixed(1)} mg  •  الحد الأقصى للخرطوشات (1.8 mL): ${maxCart} خرطوشة`;
       }
       if (t.closest('#v600-lab-calc')) {
-        const k = document.getElementById('v600-lab-sel')?.value, v = Number(document.getElementById('v600-lab-val')?.value);
+        const k = document.getElementById('v600-lab-sel')?.value;
+        const v = _pNum('v600-lab-val');
         const ranges = {hb:[12,17],wbc:[4,11],plt:[150,400],glu:[70,100],cr:[0.6,1.3],k:[3.5,5.1],na:[136,145]};
         const r = ranges[k]; const out = document.getElementById('v600-lab-res');
-        if (r && !isNaN(v)) out.textContent = v<r[0] ? '⚠️ منخفض عن الطبيعي' : (v>r[1] ? '⚠️ مرتفع عن الطبيعي' : '✅ ضمن المجال الطبيعي');
+        if (!out) return;
+        if (!Number.isFinite(v)) { out.textContent = 'أدخل قيمة رقمية صحيحة'; return; }
+        if (r) out.textContent = v<r[0] ? `⚠️ منخفض عن الطبيعي (${r[0]}–${r[1]})` : (v>r[1] ? `⚠️ مرتفع عن الطبيعي (${r[0]}–${r[1]})` : `✅ ضمن المجال الطبيعي (${r[0]}–${r[1]})`);
       }
       function _pNum(id){
         const raw = String(document.getElementById(id)?.value || '')
@@ -150,16 +164,6 @@
           .trim();
         const n = parseFloat(raw);
         return Number.isFinite(n) ? n : NaN;
-      }
-      if (t.closest('#v600-den-calc')) {
-        const w=_pNum('v600-den-w'), type=document.getElementById('v600-den-t')?.value||'lido';
-        const out=document.getElementById('v600-den-res');
-        if (!out) return;
-        if (!(w>0)) { out.textContent='أدخل وزناً صحيحاً أكبر من 0 كغ'; return; }
-        const maxMg = type==='arti' ? Math.min(w*7, 500) : Math.min(w*7, 500);
-        const mgPerCart = type==='arti' ? 72 : 36; // Articaine 4% 1.8mL=72mg, Lidocaine 2% 1.8mL=36mg
-        const maxCart = Math.floor((maxMg / mgPerCart) * 10) / 10;
-        out.textContent = `الجرعة القصوى: ${maxMg.toFixed(0)} mg  •  الحد الأقصى للخرطوشات (1.8 mL): ${maxCart} خرطوشة`;
       }
       if (t.closest('#v600-cv-calc')) {
         const l=_pNum('v600-cv-l'), w=_pNum('v600-cv-w'), h=_pNum('v600-cv-h');
