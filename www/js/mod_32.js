@@ -21,7 +21,7 @@
 
     function goHomeClean() {
       closeAllModalsExceptChangelog();
-      ['view-courses', 'view-tools', 'view-notifications'].forEach(id => {
+      ['view-courses', 'view-tools', 'view-notifications', 'student-years-bar'].forEach(id => {
         document.getElementById(id)?.classList.add('hidden');
       });
       const home = document.getElementById('view-home');

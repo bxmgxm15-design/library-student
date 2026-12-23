@@ -1,6 +1,6 @@
 
   (function(){
-    const APP_CURRENT_VERSION = '6.6.7';
+    const APP_CURRENT_VERSION = '6.6.8';
     window.APP_CURRENT_VERSION = APP_CURRENT_VERSION;
     function parseVer(v) {
       return String(v || '0').replace(/[^0-9.]/g, '').split('.').map(n => parseInt(n, 10) || 0);
