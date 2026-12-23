@@ -1,4 +1,4 @@
-const CACHE_NAME = 'maktabati-fast-v667';
+const CACHE_NAME = 'maktabati-fast-v668';
 const CORE_ASSETS = ['./', './index.html', './manifest.json', './icon.png'];
 const CDN_HOSTS = ['cdn.tailwindcss.com', 'unpkg.com', 'www.gstatic.com', 'cdnjs.cloudflare.com', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 
