@@ -762,7 +762,7 @@
       viewCourses.classList.toggle('hidden', state.view !== 'courses');
       viewTools.classList.toggle('hidden', state.view !== 'tools');
       if (viewDesigner) if (viewDesigner) viewDesigner.classList.toggle('hidden', state.view !== 'designer');
-      yearsBar.classList.toggle('hidden', state.view !== 'courses');
+      if (yearsBar) yearsBar.classList.toggle('hidden', state.view !== 'courses' || !state.selectedSubjectId);
     }
 
     function renderYearsBar() {
