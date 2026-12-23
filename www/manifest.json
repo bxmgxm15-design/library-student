@@ -1,6 +1,6 @@
 {
-  "name": "مكتبة الطلبة - الإدارة",
-  "short_name": "المكتبة",
+  "name": "مكتبتي",
+  "short_name": "مكتبتي",
   "start_url": "./index.html",
   "display": "fullscreen",
   "background_color": "#f8fafc",
