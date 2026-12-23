@@ -202,7 +202,7 @@
     </div>
 
     <!-- Top Navigation Bar: 4 Academic Years -->
-    <div id="student-years-bar" class="bg-gradient-to-l from-teal-700 to-teal-800 text-white border-t border-teal-600/40">
+    <div id="student-years-bar" class="hidden bg-gradient-to-l from-teal-700 to-teal-800 text-white border-t border-teal-600/40">
       <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex items-center gap-2 overflow-x-auto scrollbar-thin">
         <span class="text-xs font-semibold text-teal-100 whitespace-nowrap ml-1 flex items-center gap-1">
           <i data-lucide="layers" class="w-3.5 h-3.5"></i>
@@ -219,7 +219,7 @@
     <!-- ==================== 1. STUDENT COURSES VIEW ==================== -->
     
     <!-- ==================== 0. STUDENT HOME DASHBOARD (v2.5.8) ==================== -->
-    <section id="view-home" class="hidden space-y-3 v260-view-surface">
+    <section id="view-home" class="space-y-3 v260-view-surface">
       <div id="v260-home-grid" class="grid grid-cols-2 gap-3 pt-1">
           <button id="btn-home-open-faculties" type="button" aria-label="جامعتي" class="v260-home-tile col-span-2" style="background:linear-gradient(135deg,#0f766e,#0284c7) !important;border-color:rgba(255,255,255,0.55) !important;min-height:84px;padding:16px 16px;">
             <div class="v260-tile-text">
@@ -293,36 +293,12 @@
       </div>
 </section>
 
-    <section id="view-courses" class="space-y-5 v259-picking-year">
+    <section id="view-courses" class="hidden space-y-5 v259-picking-year">
 
       <!-- v2.5.9 Back to Vertical Years List -->
       <button id="v259-back-to-years" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 border border-teal-200 text-teal-800 text-xs font-black transition">
         <span>→ العودة إلى السنوات الدراسية</span>
       </button>
-
-      <!-- v2.5.9 Vertical Stacked 4 Academic Years -->
-      <div id="v259-years-stack" class="space-y-3 py-1">
-        <div class="text-center pb-1">
-          <h2 class="text-base font-black text-slate-900">🎓 السنوات الدراسية</h2>
-          <p class="text-[11px] font-bold text-slate-500">اختر سنتك الدراسية لعرض الفصول والمواد الدراسية</p>
-        </div>
-        <button type="button" data-v259-pick-year="1" class="w-full p-4 rounded-3xl bg-white border border-teal-200 shadow-sm hover:bg-teal-50 flex items-center justify-between gap-3 text-right transition">
-          <div class="flex items-center gap-3"><span class="w-11 h-11 rounded-2xl bg-teal-100 text-2xl flex items-center justify-center shrink-0">🌱</span><div><div class="text-sm font-black text-slate-900"><svg class="inline-block w-6 h-6 shrink-0 align-middle" viewBox="0 0 64 64" aria-label="رمز السنة الأولى"><path d="M18 30 C16 14, 30 6, 40 10 C48 13, 47 22, 46 30 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2.2"/><path d="M36 9 C44 8, 50 14, 46 21 C41 18, 37 14, 36 9 Z" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.6"/><circle cx="32" cy="39" r="16" fill="#38bdf8" stroke="#0284c7" stroke-width="2.2"/><ellipse cx="26" cy="36" rx="3.2" ry="4.2" fill="#ffffff"/><ellipse cx="38" cy="36" rx="3.2" ry="4.2" fill="#ffffff"/><circle cx="26.5" cy="37" r="1.7" fill="#0f172a"/><circle cx="37.5" cy="37" r="1.7" fill="#0f172a"/><circle cx="32" cy="42" r="3.6" fill="#0ea5e9" stroke="#0284c7" stroke-width="1.5"/><path d="M25 47 Q32 52 39 47" fill="none" stroke="#0c4a6e" stroke-width="2.2" stroke-linecap="round"/></svg> السنة الأولى</div><div class="text-[11px] font-bold text-slate-500">الفصل الأول • الفصل الثاني • المواد</div></div></div>
-          <span class="text-teal-600 font-black text-lg">←</span>
-        </button>
-        <button type="button" data-v259-pick-year="2" class="w-full p-4 rounded-3xl bg-white border border-sky-200 shadow-sm hover:bg-sky-50 flex items-center justify-between gap-3 text-right transition">
-          <div class="flex items-center gap-3"><span class="w-11 h-11 rounded-2xl bg-sky-100 text-2xl flex items-center justify-center shrink-0">🩺</span><div><div class="text-sm font-black text-slate-900">السنة الثانية</div><div class="text-[11px] font-bold text-slate-500">الفصل الأول • الفصل الثاني • المواد</div></div></div>
-          <span class="text-sky-600 font-black text-lg">←</span>
-        </button>
-        <button type="button" data-v259-pick-year="3" class="w-full p-4 rounded-3xl bg-white border border-indigo-200 shadow-sm hover:bg-indigo-50 flex items-center justify-between gap-3 text-right transition">
-          <div class="flex items-center gap-3"><span class="w-11 h-11 rounded-2xl bg-indigo-100 text-2xl flex items-center justify-center shrink-0">💉</span><div><div class="text-sm font-black text-slate-900">السنة الثالثة</div><div class="text-[11px] font-bold text-slate-500">الفصل الأول • الفصل الثاني • المواد</div></div></div>
-          <span class="text-indigo-600 font-black text-lg">←</span>
-        </button>
-        <button type="button" data-v259-pick-year="4" class="w-full p-4 rounded-3xl bg-white border border-violet-200 shadow-sm hover:bg-violet-50 flex items-center justify-between gap-3 text-right transition">
-          <div class="flex items-center gap-3"><span class="w-11 h-11 rounded-2xl bg-violet-100 text-2xl flex items-center justify-center shrink-0">🎓</span><div><div class="text-sm font-black text-slate-900">السنة الرابعة</div><div class="text-[11px] font-bold text-slate-500">الفصل الأول • الفصل الثاني • المواد</div></div></div>
-          <span class="text-violet-600 font-black text-lg">←</span>
-        </button>
-      </div>
 
       <!-- v2.5.3 Smart Greeting & Daily Nursing Pearl -->
       
@@ -2118,7 +2094,7 @@
         <div>
           <div class="flex items-center gap-2">
             <h3 class="text-sm font-black">🎉 ما الجديد في مكتبتي</h3>
-            <span id="changelog-ver-badge" class="px-2 py-0.5 rounded-full bg-white/20 text-[10px] font-black">v6.6.7</span>
+            <span id="changelog-ver-badge" class="px-2 py-0.5 rounded-full bg-white/20 text-[10px] font-black">v6.6.8</span>
           </div>
           <p class="text-[10px] text-sky-100 font-bold mt-0.5">أحدث الميزات والتحسينات في هذه النسخة</p>
         </div>
@@ -2128,7 +2104,7 @@
         <div class="p-3.5 rounded-2xl bg-sky-50 border border-sky-200 space-y-2">
           <div class="font-black text-sky-900">✨ الميزات الجديدة في هذا الإصدار</div>
           <ul class="list-disc pr-4 space-y-1.5 font-bold text-slate-800">
-          <li><b>واجهة «الملحق الشامل» الجديدة:</b> جمع جميع ملحقات وحاسبات ومراجع الأفرع الجامعية (23 فرعاً) في مكان واحد مع بحث فوري وتصنيف حسب الفئات.</li>
+          <li><b>تنظيف الواجهة الرئيسية:</b> إزالة السنوات الدراسية لكلية التمريض نهائياً من الواجهة الرئيسية ليصبح الدخول إلى سنوات كل فرع من داخل نافذة الكليات والجامعات فقط.</li>
         </ul>
         </div>
         <a id="btn-changelog-telegram" href="https://t.me/librarynurs" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 w-full py-3 px-3 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white text-center font-black shadow-md transition">
@@ -2792,5 +2768,7 @@
 </div>
 <script src="js/mod_53.js" defer></script>
 
+
+<script src="js/mod_54.js" defer></script>
 </body>
 </html>
