@@ -2118,7 +2118,7 @@
         <div>
           <div class="flex items-center gap-2">
             <h3 class="text-sm font-black">🎉 ما الجديد في مكتبتي</h3>
-            <span id="changelog-ver-badge" class="px-2 py-0.5 rounded-full bg-white/20 text-[10px] font-black">v6.6.6</span>
+            <span id="changelog-ver-badge" class="px-2 py-0.5 rounded-full bg-white/20 text-[10px] font-black">v6.6.7</span>
           </div>
           <p class="text-[10px] text-sky-100 font-bold mt-0.5">أحدث الميزات والتحسينات في هذه النسخة</p>
         </div>
@@ -2128,7 +2128,7 @@
         <div class="p-3.5 rounded-2xl bg-sky-50 border border-sky-200 space-y-2">
           <div class="font-black text-sky-900">✨ الميزات الجديدة في هذا الإصدار</div>
           <ul class="list-disc pr-4 space-y-1.5 font-bold text-slate-800">
-          <li><b>نظام إشعار التحديثات التلقائي:</b> عند نشر أي إصدار جديد من الإدارة ستظهر لك نافذة واضحة للتحديث المباشر (للويب) أو تحميل أحدث نسخة من التطبيق فوراً.</li>
+          <li><b>واجهة «الملحق الشامل» الجديدة:</b> جمع جميع ملحقات وحاسبات ومراجع الأفرع الجامعية (23 فرعاً) في مكان واحد مع بحث فوري وتصنيف حسب الفئات.</li>
         </ul>
         </div>
         <a id="btn-changelog-telegram" href="https://t.me/librarynurs" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 w-full py-3 px-3 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white text-center font-black shadow-md transition">
@@ -2290,6 +2290,7 @@
           <button type="button" data-v260-trigger="#btn-nav-friends-feed" class="v260-mini-tile"><span class="text-base">👥</span><span>الأصدقاء والدردشة</span></button>
           <button type="button" id="btn-v264-open-saved-q" class="v260-mini-tile bg-amber-50/85 border-amber-200/80 text-amber-900"><span class="text-base">🔖</span><span>الأسئلة المحفوظة</span></button>
           <button type="button" id="btn-v272-open-all-bookmarks" class="v260-mini-tile bg-amber-50/85 border-amber-200/80 text-amber-900"><span class="text-base">🔖</span><span>المحفوظات</span></button>
+          <button type="button" data-v667-open-all-tools="1" class="v260-mini-tile bg-teal-50/90 border-teal-200/80 text-teal-900"><span class="text-base">🧰</span><span>الملحق الشامل</span></button>
           <button type="button" data-v260-trigger="#btn-nav-weekly-chart" class="v260-mini-tile"><span class="text-base">📊</span><span>تقدمي الأسبوعي</span></button>
           <button type="button" data-v260-trigger="#btn-nav-notes" class="v260-mini-tile"><span class="text-base">📝</span><span>ملاحظاتي الخاصة</span></button>
           <button type="button" data-v260-trigger="#btn-nav-cram" class="v260-mini-tile"><span class="text-base">⚡</span><span>مراجعة آخر 24 ساعة</span></button>
@@ -2764,5 +2765,32 @@
 <script src="js/mod_52.js" defer></script>
 
   <footer id="maktabati-team-footer" aria-label="حقوق التصميم والتطوير">تصميم وتطوير التطبيق من قبل فريق مختص</footer>
+
+<!-- V667-ALL-TOOLS-HUB -->
+<div id="v667-all-tools-modal" class="hidden fixed inset-0 z-[10072] bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4" dir="rtl">
+  <div class="bg-white rounded-3xl border border-teal-200 w-full max-w-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90dvh]">
+    <div class="px-4 py-3.5 bg-gradient-to-l from-teal-600 via-sky-700 to-slate-900 text-white flex items-center justify-between gap-2 shrink-0">
+      <div class="min-w-0">
+        <div class="text-sm sm:text-base font-black truncate">🧰 الملحق الشامل</div>
+        <div class="text-[10px] text-teal-100 font-bold">جميع أدوات وحاسبات ومراجع الأفرع الجامعية في مكان واحد</div>
+      </div>
+      <button id="btn-v667-at-close" type="button" class="w-8 h-8 rounded-xl bg-white/20 hover:bg-white/30 font-black shrink-0">✕</button>
+    </div>
+    <div class="p-3 bg-slate-50 border-b border-slate-200 space-y-2.5 shrink-0">
+      <input id="v667-at-search" type="search" placeholder="ابحث عن فرع أو أداة (مثل: طب الأسنان، تخدير، خرسانة، تحاليل...)" class="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-slate-300 text-xs font-bold outline-none focus:border-teal-500"/>
+      <div id="v667-at-cats" class="flex flex-wrap gap-1.5">
+        <button type="button" data-v667-cat="all" class="px-3 py-1.5 rounded-xl bg-teal-600 text-white text-[11px] font-black">الكل</button>
+        <button type="button" data-v667-cat="medical" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-[11px] font-black">🩺 طبية</button>
+        <button type="button" data-v667-cat="engineering" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-[11px] font-black">📐 هندسية</button>
+        <button type="button" data-v667-cat="science" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-[11px] font-black">🔬 علمية</button>
+        <button type="button" data-v667-cat="literary" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-[11px] font-black">📚 أدبية</button>
+        <button type="button" data-v667-cat="institutes" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-[11px] font-black">🏛️ معاهد</button>
+      </div>
+    </div>
+    <div id="v667-at-grid" class="flex-1 overflow-y-auto p-3.5 grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+  </div>
+</div>
+<script src="js/mod_53.js" defer></script>
+
 </body>
 </html>
